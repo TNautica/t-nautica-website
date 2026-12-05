@@ -62,7 +62,7 @@ section[id],div[id]{scroll-margin-top:84px}
 <div class="bar" id="bar">
   <a class="brand" href="#top" aria-label="T Nautica"><img src="assets/shield-gold.png" alt=""><img src="assets/wordmark-gold.png" alt="T Nautica"></a>
   <nav aria-label="Main menu">
-    <a href="#ponuda" data-i18n="n.offer">Yachts for sale</a>
+    <a href="#ponuda" data-filter="all" data-i18n="n.offer">Yachts for sale</a>
     <a href="#prodaja" data-i18n="n.sales">Sales</a>
     <a href="#servis" data-i18n="n.service">Service</a>
     <a href="#proizvodi" data-i18n="n.prod">Products</a>
@@ -146,7 +146,7 @@ section[id],div[id]{scroll-margin-top:84px}
       <h1 data-i18n="h.h1">Yacht sales and service on the Adriatic</h1>
       <p class="sub" data-i18n="h.sub">New and pre-owned yachts and year-round care, under one brand.</p>
     </div>
-    <a class="scroll" href="#ponuda" data-i18n="h.cta">View the yachts</a>
+    <a class="scroll" href="#ponuda" data-filter="all" data-i18n="h.cta">View the yachts</a>
   </div>
 </header>
 
@@ -169,7 +169,7 @@ section[id],div[id]{scroll-margin-top:84px}
       <h2 data-i18n="s.sh">New and pre-owned yachts</h2>
       <span class="co">T. Nautica d.o.o.</span>
       <p data-i18n="s.sp">The company dedicated solely to yacht sales: dealership for new yachts and brokerage for pre-owned ones, from the first offer to handover.</p>
-      <a class="more" href="#ponuda" data-i18n="h.cta">View the yachts</a>
+      <a class="more" href="#ponuda" data-filter="all" data-i18n="h.cta">View the yachts</a>
     </article>
     <article class="light" data-go="servis" style="--img:url(assets/service/marina-3.jpg);--pos:50% 38%">
       <span class="eyebrow" data-i18n="s.ve">Service</span>
@@ -210,27 +210,6 @@ section[id],div[id]{scroll-margin-top:84px}
 .portals{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;color:var(--muted);font-size:.86rem}
 .portals a{color:var(--navy);font-weight:500;text-underline-offset:4px}
 </style>
-<section class="offer" id="ponuda">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <span class="eyebrow" data-i18n="o.e">Our offer</span>
-        <h2 data-i18n="o.h">Yachts in our offer</h2>
-        <p class="lead" data-i18n="o.p">Each yacht is presented with full specification, photographs and a brochure. Contact us directly for a viewing and an offer.</p>
-      </div>
-      <div class="chips" role="group" aria-label="Filter">
-        <button type="button" data-f="all" aria-pressed="true" data-i18n="o.f1">All yachts</button>
-        <button type="button" data-f="new" aria-pressed="false" data-i18n="o.f2">New · stock</button>
-        <button type="button" data-f="used" aria-pressed="false" data-i18n="o.f3">Pre-owned</button>
-      </div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <p class="portals"><span data-i18n="o.portals">Our listings also appear on:</span>
-      <a href="https://www.boat24.com/en/dealers/2552/t-nautica-doo/" target="_blank" rel="noopener">Boat24</a>
-      <a href="https://www.theyachtmarket.com/en/brokers/51187/t-nautica-doo/office/73631/t-nautica/" target="_blank" rel="noopener">TheYachtMarket</a></p>
-  </div>
-</section>
-
 <!-- ============ SALES ============ -->
 <style>
 .sales{background:#fff;padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
@@ -525,8 +504,8 @@ form .note{font-size:.8rem;color:var(--muted);line-height:1.55}
 .products .back{display:inline-block;margin-bottom:34px;font:600 .7rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);text-decoration:none}
 .products .head{display:flex;flex-direction:column;gap:16px;align-items:flex-start;margin-bottom:clamp(40px,6vw,72px)}
 .products .lead{color:rgba(255,255,255,.8)}
-.brand{padding:clamp(36px,5vw,64px) 0 clamp(20px,3vw,40px);border-top:1px solid rgba(212,175,55,.45);scroll-margin-top:84px}
-.brand .band{margin:0 0 clamp(28px,4vw,48px);overflow:hidden;background:var(--deep)}.brand .band img{width:100%;height:auto}
+.products .brand{padding:clamp(36px,5vw,64px) 0 clamp(20px,3vw,40px);border-top:1px solid rgba(212,175,55,.45);scroll-margin-top:84px}
+.products .brand .band{margin:0 0 clamp(28px,4vw,48px);overflow:hidden;background:var(--deep)}.products .brand .band img{width:100%;height:auto}
 .b-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(24px,3vw,40px)}
 .b-head .b-logo{height:clamp(22px,2.6vw,34px);width:auto}.b-head .b-name{font-size:clamp(1.5rem,2.6vw,2.2rem)}
 .terr{font:600 .7rem/1.4 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
@@ -674,6 +653,35 @@ form .note{font-size:.8rem;color:var(--muted);line-height:1.55}
 .fine{font-size:.78rem;color:var(--muted);line-height:1.6;max-width:none}
 @media (max-width:820px){.d-two{grid-template-columns:1fr}.gal img{height:56vw;min-height:240px}}
 </style>
+<!-- ============ YACHTS FOR SALE: own page, opened from the cover menu, the top bar and the Sales tile ============ -->
+<style>
+#list .offer{padding-top:128px;min-height:100vh}
+.offer .back{display:inline-block;margin-bottom:34px;font:600 .7rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+</style>
+<main id="list" hidden>
+<section class="offer" id="ponuda">
+  <div class="wrap">
+    <a class="back" href="#top">&larr; <span data-i18n="b.home">Home</span></a>
+    <div class="head">
+      <div>
+        <span class="eyebrow" data-i18n="o.e">Our offer</span>
+        <h2 data-i18n="o.h">Yachts in our offer</h2>
+        <p class="lead" data-i18n="o.p">Each yacht is presented with full specification, photographs and a brochure. Contact us directly for a viewing and an offer.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter">
+        <button type="button" data-f="all" aria-pressed="true" data-i18n="o.f1">All yachts</button>
+        <button type="button" data-f="new" aria-pressed="false" data-i18n="o.f2">New · stock</button>
+        <button type="button" data-f="used" aria-pressed="false" data-i18n="o.f3">Pre-owned</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="portals"><span data-i18n="o.portals">Our listings also appear on:</span>
+      <a href="https://www.boat24.com/en/dealers/2552/t-nautica-doo/" target="_blank" rel="noopener">Boat24</a>
+      <a href="https://www.theyachtmarket.com/en/brokers/51187/t-nautica-doo/office/73631/t-nautica/" target="_blank" rel="noopener">TheYachtMarket</a></p>
+  </div>
+</section>
+</main>
+
 <main class="detail" id="detail" hidden></main>
 
 <!-- ============ LEGAL (rendered by script) ============ -->
@@ -747,6 +755,7 @@ footer .base nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer a{color:#fff;te
    sold yachts move to the end of the list and show no price. Remove the object to take a listing down.
    gallery: [file, caption] — add true as a third element for a portrait photo (shown whole on a blurred backdrop).
    plans may be [] (the layout section is then hidden); brochure is optional.
+   eqH (optional): own heading for the equipment section, e.g. the hull number of a new yacht; without it a general heading is used.
    ===================================================================== */
 const YACHTS=[{
   id:"gt50-alpine", cat:"new", fee:false, status:"available", maker:"Beneteau", name:"Gran Turismo 50 Alpine", dir:"assets/gt50/",
@@ -835,6 +844,7 @@ const YACHTS=[{
     ["l4-engine.jpg",{hr:"Strojarnica · donja paluba",en:"Engine room · lower deck",de:"Maschinenraum · Unterdeck"}]],
   brochure:"assets/brochures/Beneteau-Gran-Turismo-50-Alpine-2027-EN.pdf",
   portals:[], /* e.g. [["Boat24","https://..."],["TheYachtMarket","https://..."]] — shown at the very bottom of the listing */
+  eqH:{hr:"Trup br. 10 prema narudžbi",en:"Hull N° 10 as ordered",de:"Rumpf Nr. 10 wie bestellt"},
   fine:{hr:"Specifikacija i oprema prema narudžbi brodogradilišta za trup br. 10 i općoj listi opreme Beneteau. Fotografije i nacrti © Beneteau prikazuju model i mogu se u detaljima razlikovati od ponuđene jahte. Svi podaci dani su u dobroj vjeri, bez jamstva, i ne predstavljaju obvezujuću ponudu. Pridržano pravo međuprodaje i izmjena od strane brodogradilišta.",
         en:"Specification and equipment according to the shipyard order for hull N° 10 and the Beneteau general equipment list. Photographs and drawings © Beneteau show the model and may differ in detail from the yacht offered. All information is given in good faith, without guarantee, and does not constitute a contractual offer. Subject to prior sale and to changes by the shipyard.",
         de:"Spezifikation und Ausstattung gemäß Werftbestellung für Rumpf Nr. 10 und der allgemeinen Ausstattungsliste von Beneteau. Fotos und Zeichnungen © Beneteau zeigen das Modell und können im Detail von der angebotenen Yacht abweichen. Alle Angaben nach bestem Wissen, ohne Gewähr; sie stellen kein verbindliches Angebot dar. Zwischenverkauf und Änderungen durch die Werft vorbehalten."}
@@ -1000,6 +1010,33 @@ const YACHTS=[{
   brochure:"assets/brochures/Aicon-64-Fly-2009-EN.pdf",
   portals:[],
   fine:{"hr":"Svi podaci dani su u dobroj vjeri i smatraju se točnima, ali bez jamstva, i ne predstavljaju obvezujuću ponudu; kupac treba specifikaciju i stanje provjeriti pregledom i vještačenjem. Pridržano pravo međuprodaje, promjene cijene ili povlačenja ponude bez prethodne obavijesti. Dokumenti plovila i servisna dokumentacija dostupni su nakon potpisanog pisma namjere (LOI). Dimenzije i zapremine spremnika su približne. Fotografije mogu prikazivati predmete sadašnjeg vlasnika koji nisu dio prodaje.","en":"All details are given in good faith and are believed to be correct but cannot be guaranteed, and they do not constitute a contractual offer; buyers should verify specification and condition by inspection and survey. Offered subject to prior sale, price change or withdrawal without notice. The yacht's papers and service records are made available after a signed Letter of Intent. Dimensions and tank capacities are approximate. Photos may show items belonging to the current owner that are not part of the sale.","de":"Alle Angaben erfolgen nach bestem Wissen und gelten als zutreffend, jedoch ohne Gewähr; sie stellen kein verbindliches Angebot dar. Käufer sollten Ausstattung und Zustand durch Besichtigung und Gutachten prüfen. Zwischenverkauf, Preisänderung und Rücknahme des Angebots vorbehalten. Schiffspapiere und Servicenachweise werden nach unterzeichneter Absichtserklärung (LOI) zur Verfügung gestellt. Abmessungen und Tankinhalte sind Circa-Angaben. Fotos können Gegenstände des jetzigen Eigners zeigen, die nicht zum Verkauf gehören."}
+},
+{
+  id:"tecnomar-madras-64",
+  cat:"used",
+  fee:true,
+  status:"available",
+  maker:"Tecnomar",
+  name:"Madras 64",
+  dir:"assets/tecnomar-madras-64/",
+  line:{"hr":"Open sportska jahta · 2000. · potpuna obnova 2022.","en":"Open sport yacht · built 2000 · full refit 2022","de":"Open-Sportyacht · Baujahr 2000 · Komplettrefit 2022"},
+  sub:{"hr":"2 × MTU 1.150 KS · površinski pogon Arneson · oko 1.500 radnih sati","en":"2 × MTU 1,150 hp · Arneson surface drives · approx. 1,500 engine hours","de":"2 × MTU 1.150 PS · Arneson-Oberflächenantrieb · ca. 1.500 Motorstunden"},
+  price:390000,
+  priceNote:{"hr":"Tražena cijena · s PDV-om","en":"Asking price · incl. VAT","de":"Angebotspreis · inkl. MwSt."},
+  facts:{"hr":["20,00 m","2 × 1.150 KS","3 kabine"],"en":["20.00 m","2 × 1,150 hp","3 cabins"],"de":["20,00 m","2 × 1.150 PS","3 Kabinen"]},
+  chips:[[{"hr":"Duljina","en":"Length","de":"Länge"},{"hr":"20,00 m","en":"20.00 m","de":"20,00 m"}],[{"hr":"Motori","en":"Engines","de":"Motoren"},{"hr":"2 × MTU 1.150 KS · Arneson","en":"2 × MTU 1,150 hp · Arneson","de":"2 × MTU 1.150 PS · Arneson"}],[{"hr":"Obnova","en":"Refit","de":"Refit"},"2022"],[{"hr":"Smještaj","en":"Accommodation","de":"Unterbringung"},{"hr":"3 kabine · 3 kupaonice","en":"3 cabins · 3 bathrooms","de":"3 Kabinen · 3 Bäder"}],[{"hr":"Brzina","en":"Speed","de":"Geschwindigkeit"},{"hr":"40 čv krstarenje · 50 čv maks.","en":"40 kn cruise · 50 kn max","de":"40 kn Reise · 50 kn max."}]],
+  introH:{"hr":"Talijanska open ikona: 2.300 KS, površinski pogon Arneson i potpuna obnova 2022.","en":"An Italian open icon: 2,300 hp, Arneson surface drives and a full refit in 2022","de":"Eine italienische Open-Ikone: 2.300 PS, Arneson-Oberflächenantrieb und Komplettrefit 2022"},
+  intro:{"hr":["Tecnomar Madras 64 jedna je od najprepoznatljivijih talijanskih open sportskih jahti svog vremena: dug, nizak trup od 20 metara, zakrivljeno vjetrobransko staklo i performanse koje i danas privlače poglede. Dva motora MTU od po 1.150 KS rade na površinskim pogonima Twin Disc Arneson, za brzinu krstarenja od 40 čvorova i najveću brzinu od oko 50 čvorova.","Izgrađena 2000., ova je jahta potpuno obnovljena 2022. i u vrlo je dobrom stanju: svijetao interijer u bijeloj i sivoj boji s LED ambijentalnom rasvjetom, salon u kokpitu s upečatljivim narančastim presvlakama i tikovina na palubi. Tri kabine sa šest ležajeva i tri kupaonice primaju obitelj i prijatelje, a generator, klima te pramčani i krmeni propeler olakšavaju život na brodu i u luci."],"en":["The Tecnomar Madras 64 is one of the most recognisable Italian open sport yachts of her era: a long, low 20-metre hull, a sweeping windscreen and performance that still turns heads today. Twin MTU engines of 1,150 hp each work on Twin Disc Arneson surface drives, for a cruising speed of 40 knots and a top speed of around 50 knots.","Built in 2000, this yacht was fully refitted in 2022 and presents in very good condition: a bright interior in white and grey with LED ambient lighting, a cockpit lounge in striking orange upholstery and teak on deck. Three cabins with six berths and three bathrooms welcome family and friends, while generator, air conditioning and bow and stern thrusters make life on board and in harbour easy."],"de":["Die Tecnomar Madras 64 ist eine der bekanntesten italienischen Open-Sportyachten ihrer Zeit: ein langer, flacher 20-Meter-Rumpf, eine geschwungene Windschutzscheibe und Fahrleistungen, die noch heute Blicke auf sich ziehen. Zwei MTU-Motoren mit je 1.150 PS arbeiten auf Twin-Disc-Arneson-Oberflächenantriebe, für 40 Knoten Reisegeschwindigkeit und rund 50 Knoten Spitze.","Gebaut im Jahr 2000, wurde diese Yacht 2022 komplett überholt und präsentiert sich in sehr gutem Zustand: ein helles Interieur in Weiß und Grau mit LED-Ambientebeleuchtung, eine Cockpit-Lounge mit auffälligen orangefarbenen Polstern und Teak an Deck. Drei Kabinen mit sechs Kojen und drei Bäder bieten Platz für Familie und Freunde; Generator, Klimaanlage sowie Bug- und Heckstrahlruder machen das Leben an Bord und im Hafen leicht."]},
+  highlights:[[{"hr":"2 × MTU · 1.150 KS","en":"2 × MTU · 1,150 hp","de":"2 × MTU · 1.150 PS"},{"hr":"Ukupno 2.300 KS s oko 1.500 radnih sati.","en":"2,300 hp in total with approx. 1,500 engine hours.","de":"Insgesamt 2.300 PS mit ca. 1.500 Motorstunden."}],[{"hr":"Površinski pogon Arneson","en":"Arneson surface drives","de":"Arneson-Oberflächenantrieb"},{"hr":"Sustav Twin Disc Arneson: 40 čvorova krstarenja, oko 50 čvorova najveće brzine.","en":"Twin Disc Arneson system: 40 knots cruising, around 50 knots maximum.","de":"Twin-Disc-Arneson-System: 40 Knoten Reise, rund 50 Knoten Spitze."}],[{"hr":"Potpuna obnova 2022.","en":"Full refit 2022","de":"Komplettrefit 2022"},{"hr":"Potpuno obnovljena 2022. i održavana u vrlo dobrom stanju.","en":"Completely refitted in 2022 and kept in very good condition.","de":"2022 komplett überholt und in sehr gutem Zustand gehalten."}],[{"hr":"Tri kabine, šest ležajeva","en":"Three cabins, six berths","de":"Drei Kabinen, sechs Kojen"},{"hr":"Vlasnička kabina na pramcu s bračnim ležajem i TV-om, kabina s dva ležaja i treća gostinjska kabina.","en":"Owner's cabin forward with double bed and TV, twin cabin and third guest cabin.","de":"Eignerkabine im Bug mit Doppelbett und TV, Zweibettkabine und dritte Gästekabine."}],[{"hr":"Otvoreni salon u kokpitu","en":"Open cockpit lounge","de":"Offene Cockpit-Lounge"},{"hr":"U-sjedenje sa stolom, bimini i sunčališta na pramcu i krmi.","en":"U-shaped seating with table, bimini top and sunpads fore and aft.","de":"U-Sitzgruppe mit Tisch, Bimini und Sonnenliegen vorn und achtern."}],[{"hr":"Lako upravljanje","en":"Easy to handle","de":"Leicht zu handhaben"},{"hr":"Pramčani i krmeni propeler, električna pasarela, generator i klima.","en":"Bow and stern thrusters, electric gangway, generator and air conditioning.","de":"Bug- und Heckstrahlruder, elektrische Gangway, Generator und Klimaanlage."}]],
+  glance:[[{"hr":"Brodogradilište","en":"Builder","de":"Werft"},{"hr":"Tecnomar, Italija","en":"Tecnomar, Italy","de":"Tecnomar, Italien"}],[{"hr":"Model","en":"Model","de":"Modell"},"Madras 64"],[{"hr":"Godina gradnje","en":"Year built","de":"Baujahr"},"2000"],[{"hr":"Obnova","en":"Refit","de":"Refit"},{"hr":"2022. · potpuna obnova","en":"2022 · full refit","de":"2022 · Komplettrefit"}],[{"hr":"Duljina","en":"Length","de":"Länge"},"20.00 m"],[{"hr":"Širina","en":"Beam","de":"Breite"},"4.50 m"],[{"hr":"Motori","en":"Engines","de":"Motoren"},{"hr":"2 × MTU, svaki 1.150 KS (846 kW)","en":"2 × MTU, 1,150 hp (846 kW) each","de":"2 × MTU, je 1.150 PS (846 kW)"}],[{"hr":"Pogon","en":"Propulsion","de":"Antrieb"},{"hr":"Površinski pogon Twin Disc Arneson","en":"Twin Disc Arneson surface drives","de":"Twin-Disc-Arneson-Oberflächenantrieb"}],[{"hr":"Radni sati motora","en":"Engine hours","de":"Motorstunden"},{"hr":"oko 1.500 h","en":"approx. 1,500 h","de":"ca. 1.500 h"}],[{"hr":"Brzina krstarenja / maks.","en":"Cruising / max. speed","de":"Reise- / Höchstgeschwindigkeit"},{"hr":"40 čv / 50 čv","en":"40 kn / 50 kn","de":"40 kn / 50 kn"}],[{"hr":"PDV","en":"VAT","de":"MwSt."},{"hr":"Tražena cijena s PDV-om","en":"Asking price incl. VAT","de":"Angebotspreis inkl. MwSt."}],[{"hr":"Lokacija","en":"Location","de":"Liegeplatz"},{"hr":"Dubrovnik, Hrvatska","en":"Dubrovnik, Croatia","de":"Dubrovnik, Kroatien"}]],
+  specs:[[{"hr":"Istisnina","en":"Displacement","de":"Verdrängung"},{"hr":"oko 29 t","en":"approx. 29 t","de":"ca. 29 t"}],[{"hr":"Trup","en":"Hull","de":"Rumpf"},{"hr":"Stakloplastika, gliserski · bijeli","en":"GRP, planing · white","de":"GFK, Gleiter · weiß"}],[{"hr":"CE kategorija","en":"CE category","de":"CE-Kategorie"},{"hr":"A – ocean","en":"A – Ocean","de":"A – Hochsee"}],[{"hr":"Ukupna snaga","en":"Total power","de":"Gesamtleistung"},{"hr":"2.300 KS · dizel","en":"2,300 hp · diesel","de":"2.300 PS · Diesel"}],[{"hr":"Kabine / ležajevi","en":"Cabins / berths","de":"Kabinen / Kojen"},"3 / 6"],[{"hr":"Kupaonice","en":"Bathrooms","de":"Bäder"},{"hr":"3 · WC i tuš","en":"3 · toilet and shower","de":"3 · WC und Dusche"}],[{"hr":"Najveći broj osoba","en":"Max. persons","de":"Max. Personen"},"12"]],
+  equipment:[[{"hr":"Glavna oprema","en":"Key features and equipment","de":"Wichtigste Ausstattung"},["Diesel generator, shore power and battery charger","Air conditioning","Bow and stern thrusters, trim tabs","Chartplotter / GPS, radar, AIS and autopilot","VHF radio, depth sounder, compass","Electric gangway","Teak cockpit and teak deck","Integrated bathing platform with swim ladder","Bimini top and cockpit cover","Fridge, freezer, pressurised hot and cold water","TV, radio with Bluetooth audio","LED ambient lighting in saloon and cabins","Anchor, navigation lights","Fire extinguishers, bilge pumps"]],[{"hr":"Raspored","en":"Layout","de":"Layout"},["Owner's cabin forward with double bed, TV and wardrobes","Twin guest cabin with two single berths","Third guest cabin","Three bathrooms with toilet and shower","Saloon with corner sofa, table and TV","Galley with fridge, freezer and sink","Open cockpit with U-shaped lounge, table and helm station","Sunpads on the foredeck and aft, integrated bathing platform"]],[{"hr":"Stanje","en":"Condition","de":"Zustand"},["Very good condition","Full refit in 2022","Antifouling applied"]]],
+  eqNote:{"hr":"Lista opreme navedena je na engleskom jeziku.","en":"","de":"Die Ausstattungsliste ist in englischer Sprache angegeben."},
+  gallery:[["01-underway.jpg",{"hr":"U plovidbi · 2 × MTU 1.150 KS s površinskim pogonom Arneson","en":"Under way · 2 × MTU 1,150 hp with Arneson surface drives","de":"In Fahrt · 2 × MTU 1.150 PS mit Arneson-Oberflächenantrieb"}],["02-anchor.jpg",{"hr":"Na sidru · bijeli trup s palubom u tikovini","en":"At anchor · white hull with teak decks","de":"Vor Anker · weißer Rumpf mit Teakdecks"}],["03-deck-view.jpg",{"hr":"Pogled odozgo · 20 metara otvorene palube","en":"From above · 20 metres of open deck","de":"Von oben · 20 Meter offenes Deck"}],["04-cockpit.jpg",{"hr":"Salon u kokpitu · U-sjedenje, stol i upravljačko mjesto","en":"Cockpit lounge · U-shaped seating, table and helm station","de":"Cockpit-Lounge · U-Sitzgruppe, Tisch und Steuerstand"}],["05-cockpit-aft.jpg",{"hr":"Kokpit s krmenim sunčalištem i biminijem","en":"Cockpit with aft sunpad and bimini top","de":"Cockpit mit Sonnenliege achtern und Bimini"}],["06-saloon.jpg",{"hr":"Salon s kutnom sofom i TV-om","en":"Saloon with corner sofa and TV","de":"Salon mit Ecksofa und TV"}],["07-saloon-galley.jpg",{"hr":"Salon i kuhinja · LED ambijentalna rasvjeta","en":"Saloon and galley · LED ambient lighting","de":"Salon und Pantry · LED-Ambientebeleuchtung"}],["08-companionway.jpg",{"hr":"Izlaz u kokpit","en":"Companionway to the cockpit","de":"Niedergang zum Cockpit"}],["09-owner.jpg",{"hr":"Vlasnička kabina na pramcu","en":"Owner's cabin forward","de":"Eignerkabine im Bug"}],["10-twin.jpg",{"hr":"Gostinjska kabina s dva ležaja","en":"Twin guest cabin","de":"Gästekabine mit zwei Einzelbetten"}],["11-bath.jpg",{"hr":"Kupaonica s tušem","en":"Bathroom with shower","de":"Bad mit Dusche"}],["12-galley.jpg",{"hr":"Kuhinja","en":"Galley","de":"Pantry"},true]],
+  plans:[],
+  brochure:"assets/brochures/Tecnomar-Madras-64-2000-EN.pdf",
+  portals:[],
+  fine:{"hr":"Svi podaci dani su u dobroj vjeri i smatraju se točnima, ali bez jamstva, i ne predstavljaju obvezujuću ponudu; kupac treba specifikaciju i stanje provjeriti pregledom i vještačenjem. Pridržano pravo međuprodaje, promjene cijene ili povlačenja ponude bez prethodne obavijesti. Dokumenti plovila i servisna dokumentacija dostupni su nakon potpisanog pisma namjere (LOI). Podaci prema navodima vlasnika. Fotografije mogu prikazivati predmete sadašnjeg vlasnika koji nisu dio prodaje.","en":"All details are given in good faith and are believed to be correct but cannot be guaranteed, and they do not constitute a contractual offer; buyers should verify specification and condition by inspection and survey. Offered subject to prior sale, price change or withdrawal without notice. The yacht's papers and service records are made available after a signed Letter of Intent. Data as provided by the owner. Photos may show items belonging to the current owner that are not part of the sale.","de":"Alle Angaben erfolgen nach bestem Wissen und gelten als zutreffend, jedoch ohne Gewähr; sie stellen kein verbindliches Angebot dar. Käufer sollten Ausstattung und Zustand durch Besichtigung und Gutachten prüfen. Zwischenverkauf, Preisänderung und Rücknahme des Angebots vorbehalten. Schiffspapiere und Servicenachweise werden nach unterzeichneter Absichtserklärung (LOI) zur Verfügung gestellt. Angaben laut Eigner. Fotos können Gegenstände des jetzigen Eigners zeigen, die nicht zum Verkauf gehören."}
 },
 {
   id:"merry-fisher-1095",
@@ -1388,15 +1425,15 @@ const T={hr:{
 /* UI words used by the script */
 const W={
  hr:{back:"Ponuda jahti",askT:"Tražite određeni model?",askP:"Recite nam koju jahtu tražite i pripremit ćemo prijedloge prema vašim željama i budžetu.",askB:"Pošaljite upit",empty:"Oglasi rabljenih jahti uskoro će biti objavljeni ovdje. Za aktualnu ponudu javite nam se.",
-     tagNew:"Nova jahta · lager",tagUsed:"Rabljena jahta",reserved:"Rezervirano",sold:"Prodano",view:"Pogledajte jahtu",fee:"Posrednička provizija nije uključena u prodajnu cijenu.",theYacht:"Jahta",glance:"Ukratko",layout:"Raspored",layoutH:"Nacrti i raspored",spec:"Specifikacija",specH:"Tehnički podaci",eq:"Oprema ove jahte",eqH:"Trup br. 10 prema narudžbi",
+     tagNew:"Nova jahta · lager",tagUsed:"Rabljena jahta",reserved:"Rezervirano",sold:"Prodano",view:"Pogledajte jahtu",fee:"Posrednička provizija nije uključena u prodajnu cijenu.",theYacht:"Jahta",glance:"Ukratko",layout:"Raspored",layoutH:"Nacrti i raspored",spec:"Specifikacija",specH:"Tehnički podaci",eq:"Oprema ove jahte",eqH:"Oprema i značajke",
      price:"Cijena",offer:"Zatražite ponudu i razgled",bro:"Brošura (PDF)",also:"Ovaj oglas možete pronaći i na:",subj:"Upit",prev:"Prethodna fotografija",next:"Sljedeća fotografija",copied:"Kopirano",fill:"Molimo upišite ime, e-mail i poruku.",
      mName:"Ime",mTel:"Telefon",mRe:"Upit se odnosi na",sending:"Šaljem…",sent:"Hvala. Vaš upit je poslan, javit ćemo vam se u najkraćem roku.",fail:"Upit nije moguće poslati. Molimo pošaljite ga e-poštom na adresu ispod ili pokušajte ponovno.",backHome:"Natrag na početnu"},
  en:{back:"Yachts for sale",askT:"Looking for a particular model?",askP:"Tell us which yacht you are looking for and we will prepare suggestions to match your wishes and budget.",askB:"Send an enquiry",empty:"Pre-owned listings will be published here shortly. Contact us for the current offer.",
-     tagNew:"New yacht · stock",tagUsed:"Pre-owned yacht",reserved:"Reserved",sold:"Sold",view:"View the yacht",fee:"Broker fee is not included in the selling price.",theYacht:"The yacht",glance:"At a glance",layout:"Layout",layoutH:"Drawings and layout",spec:"Specification",specH:"Technical data",eq:"Equipment of this yacht",eqH:"Hull N° 10 as ordered",
+     tagNew:"New yacht · stock",tagUsed:"Pre-owned yacht",reserved:"Reserved",sold:"Sold",view:"View the yacht",fee:"Broker fee is not included in the selling price.",theYacht:"The yacht",glance:"At a glance",layout:"Layout",layoutH:"Drawings and layout",spec:"Specification",specH:"Technical data",eq:"Equipment of this yacht",eqH:"Equipment and features",
      price:"Price",offer:"Request an offer and viewing",bro:"Brochure (PDF)",also:"This listing also appears on:",subj:"Enquiry",prev:"Previous photo",next:"Next photo",copied:"Copied",fill:"Please enter your name, e-mail and message.",
      mName:"Name",mTel:"Phone",mRe:"Enquiry about",sending:"Sending…",sent:"Thank you. Your enquiry has been sent and we will reply as soon as possible.",fail:"The enquiry could not be sent. Please e-mail it to the address below or try again.",backHome:"Back to home"},
  de:{back:"Yachtangebot",askT:"Suchen Sie ein bestimmtes Modell?",askP:"Sagen Sie uns, welche Yacht Sie suchen, und wir bereiten Vorschläge nach Ihren Wünschen und Ihrem Budget vor.",askB:"Anfrage senden",empty:"Inserate für Gebrauchtyachten werden hier in Kürze veröffentlicht. Für das aktuelle Angebot kontaktieren Sie uns.",
-     tagNew:"Neue Yacht · Lager",tagUsed:"Gebrauchtyacht",reserved:"Reserviert",sold:"Verkauft",view:"Yacht ansehen",fee:"Die Maklerprovision ist im Verkaufspreis nicht enthalten.",theYacht:"Die Yacht",glance:"Auf einen Blick",layout:"Layout",layoutH:"Zeichnungen und Aufteilung",spec:"Spezifikation",specH:"Technische Daten",eq:"Ausstattung dieser Yacht",eqH:"Rumpf Nr. 10 wie bestellt",
+     tagNew:"Neue Yacht · Lager",tagUsed:"Gebrauchtyacht",reserved:"Reserviert",sold:"Verkauft",view:"Yacht ansehen",fee:"Die Maklerprovision ist im Verkaufspreis nicht enthalten.",theYacht:"Die Yacht",glance:"Auf einen Blick",layout:"Layout",layoutH:"Zeichnungen und Aufteilung",spec:"Spezifikation",specH:"Technische Daten",eq:"Ausstattung dieser Yacht",eqH:"Ausstattung und Merkmale",
      price:"Preis",offer:"Angebot und Besichtigung anfragen",bro:"Broschüre (PDF)",also:"Dieses Inserat finden Sie auch auf:",subj:"Anfrage",prev:"Vorheriges Foto",next:"Nächstes Foto",copied:"Kopiert",fill:"Bitte Name, E-Mail und Nachricht eingeben.",
      mName:"Name",mTel:"Telefon",mRe:"Anfrage zu",sending:"Wird gesendet…",sent:"Vielen Dank. Ihre Anfrage wurde gesendet, wir melden uns so bald wie möglich.",fail:"Die Anfrage konnte nicht gesendet werden. Bitte senden Sie sie per E-Mail an die Adresse unten oder versuchen Sie es erneut.",backHome:"Zurück zur Startseite"}};
 
@@ -1518,7 +1555,7 @@ function renderDetail(y){
   ${y.plans.length?`<section class="d-sec alt"><div class="wrap"><span class="eyebrow">${w.layout}</span><h2 style="margin-top:14px">${w.layoutH}</h2>
     <div class="plans">${y.plans.map(([f,c])=>`<figure><img src="${y.dir}${f}" alt="${esc(tx(c))}"><figcaption>${esc(tx(c))}</figcaption></figure>`).join("")}</div></div></section>`:""}
   <section class="d-sec"><div class="wrap"><div class="d-two">
-    <div><span class="eyebrow">${w.eq}</span><h2 style="margin-top:14px">${w.eqH}</h2>${tx(y.eqNote)?`<p class="fine" style="margin-top:12px">${esc(tx(y.eqNote))}</p>`:""}
+    <div><span class="eyebrow">${w.eq}</span><h2 style="margin-top:14px">${y.eqH?esc(tx(y.eqH)):w.eqH}</h2>${tx(y.eqNote)?`<p class="fine" style="margin-top:12px">${esc(tx(y.eqNote))}</p>`:""}
       <div class="eq" style="columns:2 240px">${y.equipment.map(([t,items])=>`<section><h4>${esc(tx(t))}</h4><ul>${items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></section>`).join("")}</div></div>
     <div><span class="eyebrow">${w.spec}</span><h2 style="margin-top:14px">${w.specH}</h2><table class="tbl" style="margin-top:22px"><tbody>${y.specs.map(row).join("")}</tbody></table></div>
   </div></div></section>
@@ -1537,15 +1574,17 @@ function renderDetail(y){
 }
 
 const LEG=["impressum","uvjeti","privatnost"];
+let listY=0, fromYacht=false; /* returning from a yacht page puts the list back where the visitor left it */
 function route(keep){
   const h=decodeURIComponent(location.hash.slice(1)), y=YACHTS.find(v=>v.id===h), home=$("#home"), det=$("#detail"), leg=$("#legal");
-  const sv=h==="servis", pv=["proizvodi","watchit","greencorp"].includes(h);home.hidden=!!y||LEG.includes(h)||sv||pv;det.hidden=!y;leg.hidden=!LEG.includes(h);$("#svc").hidden=!sv;$("#prod").hidden=!pv;
+  const sv=h==="servis", pv=["proizvodi","watchit","greencorp"].includes(h), lv=h==="ponuda";home.hidden=!!y||LEG.includes(h)||sv||pv||lv;det.hidden=!y;leg.hidden=!LEG.includes(h);$("#svc").hidden=!sv;$("#prod").hidden=!pv;$("#list").hidden=!lv;
   if(y){renderDetail(y);document.title=y.maker+" "+y.name+" · T Nautica";if(!keep)scrollTo(0,0)}
   else if(LEG.includes(h)){$("#legal-body").innerHTML=`<a class="back" href="#top">&larr; ${W[lang].backHome}</a>`+LEGAL[h][lang](LBL[lang]);document.title="T Nautica";if(!keep)scrollTo(0,0)}
+  else if(lv){document.title=W[lang].back+" · T Nautica";if(!keep)scrollTo(0,fromYacht?listY:0)}
   else if(sv){document.title="Service · T Nautica";if(!keep)scrollTo(0,0)}
   else if(pv){document.title="Products · T Nautica";if(!keep){h==="proizvodi"?scrollTo(0,0):document.getElementById(h).scrollIntoView()}}
   else{document.title="T Nautica";if(!keep){const t=h&&document.getElementById(h);t?t.scrollIntoView():scrollTo(0,0)}}
-  bar();$("#bar").classList.remove("open");
+  fromYacht=!!y;bar();$("#bar").classList.remove("open");
 }
 function bar(){const b=$("#bar"),hero=$("#top");b.classList.toggle("solid",$("#home").hidden||scrollY>hero.offsetHeight-90)}
 
@@ -1553,6 +1592,7 @@ function bar(){const b=$("#bar"),hero=$("#top");b.classList.toggle("solid",$("#h
 document.addEventListener("click",e=>{
   const a=e.target.closest("a,button");if(!a)return;
   if(a.dataset.filter){filter=a.dataset.filter;syncChips();renderGrid()}
+  if(a.closest("#grid"))listY=scrollY;
   if(a.dataset.topic){$("#f-topic").value=a.dataset.topic;
     if(a.dataset.yacht&&!$("#f-msg").value)$("#f-msg").value=W[lang].subj+": "+a.dataset.yacht+"\n\n"}
   if(a.matches("a[href^='#']")&&a.getAttribute("href")==="#"+location.hash.slice(1))route();
