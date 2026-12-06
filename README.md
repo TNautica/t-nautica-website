@@ -1,16 +1,39 @@
 # T Nautica website
 
-Static website for **t-nautica.com**: yacht sales (T. Nautica d.o.o.) and yacht service, products and systems (T. Nautica Service d.o.o.).
+Static website for **t-nautica.com**: yacht sales (T. Nautica d.o.o.) and yacht service, products and systems (T. Nautica Service d.o.o.). Hosted on GitHub Pages from the repository root.
 
-- `index.html` is the whole site: markup, styles, script, translations (EN base, HR, DE).
+## How it is put together
+
+- `src/index.html` is the **source**: markup, styles, listing data, translations (EN base, HR, DE) and page logic in one file. Edit only this file.
 - `assets/` holds photos, logos and brochure PDFs.
-- No build step. Publish the repository root as it is.
+- `build.py` writes the published pages from the source. **Run `python3 build.py` after every change**, then commit everything.
+
+Everything else in the repository root is written by the build and must not be edited by hand: `index.html`, `yachts/`, `service/`, `products/`, `impressum/`, `terms/`, `privacy/`, the same again under `hr/` and `de/`, `assets/app.<hash>.js`, `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html`.
+
+## Addresses
+
+Every view has its own address in each language, so search engines can list each yacht and each service page:
+
+| View | English | Croatian | German |
+|---|---|---|---|
+| Home | `/` | `/hr/` | `/de/` |
+| Yachts for sale | `/yachts/` (`#new`, `#used` set the filter) | `/hr/yachts/` | `/de/yachts/` |
+| One yacht | `/yachts/<id>/` | `/hr/yachts/<id>/` | `/de/yachts/<id>/` |
+| Service | `/service/` | `/hr/service/` | `/de/service/` |
+| Products | `/products/` (`#watchit`, `#greencorp`) | `/hr/products/` | `/de/products/` |
+| Legal | `/impressum/`, `/terms/`, `/privacy/` | under `/hr/` | under `/de/` |
+
+Each page is saved fully drawn, with its own title, description, canonical address, language alternates (hreflang), share image and schema.org data. Titles and descriptions for the fixed pages are in `META` at the top of `build.py`; yacht pages take theirs from the listing data. Links in the source are written as `#name` (`#ponuda`, `#servis`, `#kontakt`, a yacht id) and turned into real addresses by the page script.
 
 ## Yacht listings
 
-Listings are objects in `const YACHTS=[...]` inside `index.html`; each yacht's pictures sit in `assets/<id>/`.
-Add a new yacht at the top of the array. `status` can be `available`, `reserved` or `sold`.
+Listings are objects in `const YACHTS=[...]` inside `src/index.html`; each yacht's pictures sit in `assets/<id>/`.
+`status` can be `available`, `reserved` or `sold`. After adding, changing or removing a yacht, run the build: it creates or removes the yacht's pages and updates the sitemap and `llms.txt`.
+
+## Build requirements
+
+Python 3 with the `playwright` package, and Chrome (`/usr/bin/google-chrome`, or set the `CHROME` environment variable). To look at the result locally: `python3 -m http.server` in the repository root.
 
 ## Contact form
 
-Enquiries are sent through Web3Forms to info@t-nautica.com (`FORM_KEY` in `index.html`). If sending fails, the visitor gets a ready-made e-mail instead.
+Enquiries are sent through Web3Forms to info@t-nautica.com (`FORM_KEY` in `src/index.html`). If sending fails, the visitor gets a ready-made e-mail instead.
