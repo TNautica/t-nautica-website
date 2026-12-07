@@ -245,6 +245,7 @@ form .note{font-size:.8rem;color:var(--muted);line-height:1.55}
 .svc article{border-top:1px solid rgba(212,175,55,.45);padding:22px 0 30px;display:flex;flex-direction:column;gap:8px}
 .svc h3{font-size:1.55rem}.svc p{color:rgba(255,255,255,.72);font-size:.95rem}
 .service .end{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.16);padding-top:30px}
+.service .svc-legal{margin-top:26px;font-size:.8rem;color:rgba(255,255,255,.6)}.service .svc-legal a{color:rgba(255,255,255,.85);text-underline-offset:4px}
 .service .end p{font:300 clamp(1.3rem,2.2vw,1.8rem)/1.3 var(--display);max-width:30ch}
 #svc .service{padding-top:128px;min-height:100vh}
 .service .back{display:inline-block;margin-bottom:34px;font:600 .7rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);text-decoration:none}
@@ -363,6 +364,12 @@ form .note{font-size:.8rem;color:var(--muted);line-height:1.55}
 .legal p,.legal li{color:#3d4866;margin-bottom:10px;max-width:70ch}
 .legal dl{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:8px 20px;margin:0 0 6px;padding:18px 0;border-block:1px solid var(--line)}
 .legal dt{color:var(--muted);font-size:.9rem}.legal dd{margin:0;font-weight:400}
+.legal .lead{color:var(--muted);font-size:.95rem;margin-top:-14px}
+.legal .docs{list-style:none;padding:0;margin:16px 0 8px;border-top:1px solid var(--line)}
+.legal .docs li{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between;padding:13px 0;margin:0;border-bottom:1px solid var(--line);max-width:none}
+.legal .docs a{color:var(--navy);font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold)}.legal .docs a:hover{color:var(--gold)}
+.legal .docs span{font:600 .66rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.legal .note{margin-top:26px;font-size:.9rem;color:var(--muted)}.legal h2[id]{scroll-margin-top:110px}
 .legal .back{font:600 .7rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--navy);text-decoration:none}
 @media (max-width:520px){.legal dl{grid-template-columns:1fr;gap:2px 0}.legal dd{margin-bottom:10px}}
 </style><style>
@@ -373,7 +380,7 @@ footer h4{font:600 .68rem/1.4 var(--body);letter-spacing:.24em;text-transform:up
 footer b{color:#fff;font-weight:500;display:block;margin-bottom:4px}
 footer .co p{line-height:1.7}
 footer .base{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:.8rem}
-footer .base nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer a{color:#fff;text-underline-offset:4px}
+footer .base nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer .svcdocs{margin-top:14px;padding-top:14px;border-top-color:rgba(255,255,255,.08);font-size:.76rem;color:rgba(255,255,255,.6)}footer .svcdocs a{color:rgba(255,255,255,.82)}footer a{color:#fff;text-underline-offset:4px}
 @media (max-width:820px){footer .cols{grid-template-columns:1fr}}
 </style><style>
 #lb{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:minmax(0,1fr) auto;background:rgba(9,16,38,.7);-webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);opacity:0;transition:opacity .28s ease;color:#fff}
@@ -411,7 +418,7 @@ footer .base nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer a{color:#fff;te
 <meta property="og:image" content="https://www.t-nautica.com/assets/ferretti-670-fly/card.jpg">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="script" href="/assets/app.1574041147.js">
+<link rel="preload" as="script" href="/assets/app.f87518bff1.js">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://www.t-nautica.com/#org","name":"T Nautica","url":"https://www.t-nautica.com/","logo":"https://www.t-nautica.com/assets/logo-gold.png","image":"https://www.t-nautica.com/assets/hero.jpg","email":"info@t-nautica.com","telephone":"+385995243839","address":{"@type":"PostalAddress","streetAddress":"Marina Nautica Novigrad, Sv. Antona 15","postalCode":"52466","addressLocality":"Novigrad","addressRegion":"Istria","addressCountry":"HR"},"sameAs":["https://www.instagram.com/t_nautica_doo/","https://www.boat24.com/en/dealers/2552/t-nautica-doo/","https://www.theyachtmarket.com/en/brokers/51187/t-nautica-doo/office/73631/t-nautica/"],"hasMap":"https://www.google.com/maps/search/?api=1&query=Marina+Nautica+Novigrad%2C+Sv.+Antona+15%2C+52466+Novigrad%2C+Croatia","department":[{"@type":"Organization","@id":"https://www.t-nautica.com/#sales","name":"T. Nautica d.o.o.","legalName":"T. Nautica d.o.o.","description":"Yacht sales: dealership and brokerage","vatID":"HR67110434673","taxID":"67110434673","telephone":"+385981888548","email":"office@t-nautica.com","address":{"@type":"PostalAddress","streetAddress":"Špinel 17G","postalCode":"52470","addressLocality":"Umag","addressCountry":"HR"}},{"@type":"Organization","@id":"https://www.t-nautica.com/#service","name":"T. Nautica Service d.o.o.","legalName":"T. Nautica Service d.o.o.","description":"Yacht service, maintenance and refit","vatID":"HR31234205407","taxID":"31234205407","telephone":"+385995243839","email":"info@t-nautica.com","address":{"@type":"PostalAddress","streetAddress":"Špinel 17G","postalCode":"52470","addressLocality":"Umag","addressCountry":"HR"}}]},{"@type":"Product","@id":"https://www.t-nautica.com/de/yachts/ferretti-670-fly/#yacht","name":"Ferretti Yachts 670 Fly (2021)","brand":{"@type":"Brand","name":"Ferretti Yachts"},"model":"670 Fly","category":"Motor yacht","productionDate":"2021","itemCondition":"https://schema.org/UsedCondition","url":"https://www.t-nautica.com/de/yachts/ferretti-670-fly/","description":"Die Ferretti 670 Fly verbindet italienisches Design mit echter Reisetauglichkeit: ein Gleiter von über 20 Metern, der mit zwei MAN V8-1200 mit 28 Knoten reist und 31 Knoten Spitze läuft. Zwei Kreiselstabilisatoren Seakeeper 6 und das Zipwake-Interceptor-System halten sie vor Anker und in Fahrt ruhig und komfortabel.","image":["https://www.t-nautica.com/assets/ferretti-670-fly/01-profile.jpg","https://www.t-nautica.com/assets/ferretti-670-fly/02-flybridge.jpg","https://www.t-nautica.com/assets/ferretti-670-fly/03-fly-helm.jpg","https://www.t-nautica.com/assets/ferretti-670-fly/04-fly-lounge.jpg","https://www.t-nautica.com/assets/ferretti-670-fly/05-foredeck.jpg","https://www.t-nautica.com/assets/ferretti-670-fly/06-cockpit.jpg","https://www.t-nautica.com/assets/ferretti-670-fly/07-saloon.jpg","https://www.t-nautica.com/assets/ferretti-670-fly/08-helm.jpg"],"additionalProperty":[{"@type":"PropertyValue","name":"Werft","value":"Ferretti Yachts, Italien"},{"@type":"PropertyValue","name":"Modell","value":"670 Fly"},{"@type":"PropertyValue","name":"Baujahr","value":"2021"},{"@type":"PropertyValue","name":"Version","value":"Eignerversion"},{"@type":"PropertyValue","name":"Länge über alles","value":"20.24 m"},{"@type":"PropertyValue","name":"Breite","value":"5.38 m"},{"@type":"PropertyValue","name":"Tiefgang","value":"1.64 m"},{"@type":"PropertyValue","name":"Motoren","value":"2 × MAN V8-1200, je 1.200 PS, Wellenantrieb"},{"@type":"PropertyValue","name":"Motorstunden","value":"ca. 270 h"},{"@type":"PropertyValue","name":"Reise- / Höchstgeschwindigkeit","value":"28 kn / 31 kn"},{"@type":"PropertyValue","name":"MwSt.","value":"EU-MwSt. bezahlt"},{"@type":"PropertyValue","name":"Liegeplatz","value":"Marina Punat, Insel Krk, Kroatien"}],"offers":{"@type":"Offer","price":2390000,"priceCurrency":"EUR","url":"https://www.t-nautica.com/de/yachts/ferretti-670-fly/","itemCondition":"https://schema.org/UsedCondition","availability":"https://schema.org/InStock","seller":{"@id":"https://www.t-nautica.com/#sales"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.t-nautica.com/de/"},{"@type":"ListItem","position":2,"name":"Yachtangebot","item":"https://www.t-nautica.com/de/yachts/"},{"@type":"ListItem","position":3,"name":"Ferretti Yachts 670 Fly","item":"https://www.t-nautica.com/de/yachts/ferretti-670-fly/"}]}]}</script>
 </head>
 <body>
@@ -541,11 +548,18 @@ footer .base nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer a{color:#fff;te
         <a href="/de/privacy/" data-i18n="ft.priv">Datenschutz</a>
       </nav>
     </div>
+    <div class="base svcdocs">
+      <span>T. Nautica Service d.o.o.</span>
+      <nav aria-label="T. Nautica Service d.o.o.">
+        <a href="/de/price-lists/" data-i18n="ft.pl">Preislisten</a>
+        <a href="/de/price-lists/#opci-uvjeti" data-i18n="ft.gt">Allgemeine Geschäftsbedingungen</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
 
 
 
-<script src="/assets/app.1574041147.js"></script>
+<script src="/assets/app.f87518bff1.js"></script>
 </body></html>

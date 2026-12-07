@@ -459,6 +459,7 @@ form .note{font-size:.8rem;color:var(--muted);line-height:1.55}
 .svc article{border-top:1px solid rgba(212,175,55,.45);padding:22px 0 30px;display:flex;flex-direction:column;gap:8px}
 .svc h3{font-size:1.55rem}.svc p{color:rgba(255,255,255,.72);font-size:.95rem}
 .service .end{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.16);padding-top:30px}
+.service .svc-legal{margin-top:26px;font-size:.8rem;color:rgba(255,255,255,.6)}.service .svc-legal a{color:rgba(255,255,255,.85);text-underline-offset:4px}
 .service .end p{font:300 clamp(1.3rem,2.2vw,1.8rem)/1.3 var(--display);max-width:30ch}
 #svc .service{padding-top:128px;min-height:100vh}
 .service .back{display:inline-block;margin-bottom:34px;font:600 .7rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);text-decoration:none}
@@ -490,6 +491,7 @@ form .note{font-size:.8rem;color:var(--muted);line-height:1.55}
       <a class="btn" href="#kontakt" data-topic="service" data-i18n="v.cta">Request a service offer</a>
     </div>
     <p style="margin-top:34px"><a class="more" href="#proizvodi" data-i18n="v.prod">Products &amp; systems we represent</a></p>
+    <p class="svc-legal"><span data-i18n="v.legal">Work is carried out under the General Terms and Conditions of T. Nautica Service d.o.o.</span> <a href="#opci-uvjeti" data-i18n="ft.gt">General terms and conditions</a> · <a href="#cjenici" data-i18n="ft.pl">Price lists</a></p>
     <div class="svc-contact">
       <span class="eyebrow" data-i18n="c.e">Contact</span>
       <b>T. Nautica Service d.o.o.</b>
@@ -775,6 +777,12 @@ form .note{font-size:.8rem;color:var(--muted);line-height:1.55}
 .legal p,.legal li{color:#3d4866;margin-bottom:10px;max-width:70ch}
 .legal dl{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:8px 20px;margin:0 0 6px;padding:18px 0;border-block:1px solid var(--line)}
 .legal dt{color:var(--muted);font-size:.9rem}.legal dd{margin:0;font-weight:400}
+.legal .lead{color:var(--muted);font-size:.95rem;margin-top:-14px}
+.legal .docs{list-style:none;padding:0;margin:16px 0 8px;border-top:1px solid var(--line)}
+.legal .docs li{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between;padding:13px 0;margin:0;border-bottom:1px solid var(--line);max-width:none}
+.legal .docs a{color:var(--navy);font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold)}.legal .docs a:hover{color:var(--gold)}
+.legal .docs span{font:600 .66rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.legal .note{margin-top:26px;font-size:.9rem;color:var(--muted)}.legal h2[id]{scroll-margin-top:110px}
 .legal .back{font:600 .7rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--navy);text-decoration:none}
 @media (max-width:520px){.legal dl{grid-template-columns:1fr;gap:2px 0}.legal dd{margin-bottom:10px}}
 </style>
@@ -789,7 +797,7 @@ footer h4{font:600 .68rem/1.4 var(--body);letter-spacing:.24em;text-transform:up
 footer b{color:#fff;font-weight:500;display:block;margin-bottom:4px}
 footer .co p{line-height:1.7}
 footer .base{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:.8rem}
-footer .base nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer a{color:#fff;text-underline-offset:4px}
+footer .base nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer .svcdocs{margin-top:14px;padding-top:14px;border-top-color:rgba(255,255,255,.08);font-size:.76rem;color:rgba(255,255,255,.6)}footer .svcdocs a{color:rgba(255,255,255,.82)}footer a{color:#fff;text-underline-offset:4px}
 @media (max-width:820px){footer .cols{grid-template-columns:1fr}}
 </style>
 <!-- ============ PHOTO VIEWER: opens over the page when a yacht photo or plan is clicked ============ -->
@@ -854,6 +862,13 @@ footer .base nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer a{color:#fff;te
         <a href="#impressum">Impressum</a>
         <a href="#uvjeti" data-i18n="ft.terms">Terms of use</a>
         <a href="#privatnost" data-i18n="ft.priv">Privacy</a>
+      </nav>
+    </div>
+    <div class="base svcdocs">
+      <span>T. Nautica Service d.o.o.</span>
+      <nav aria-label="T. Nautica Service d.o.o.">
+        <a href="#cjenici" data-i18n="ft.pl">Price lists</a>
+        <a href="#opci-uvjeti" data-i18n="ft.gt">General terms and conditions</a>
       </nav>
     </div>
   </div>
@@ -1369,6 +1384,9 @@ const T={hr:{
 "ft.photo":"Fotografije jahti: © proizvođači.",
 "ft.terms":"Uvjeti korištenja",
 "ft.priv":"Privatnost",
+"ft.pl":"Cjenici",
+"ft.gt":"Opći uvjeti poslovanja",
+"v.legal":"Radovi se izvode prema Općim uvjetima poslovanja društva T. Nautica Service d.o.o.",
 "ck.t":"Kolačići",
 "ck.p":"Ova stranica koristi samo nužne kolačiće i pohranu u pregledniku, potrebne za rad stranice i pamćenje odabranog jezika. Ne koristimo kolačiće za praćenje ni oglašavanje.",
 "ck.ok":"Prihvaćam",
@@ -1532,6 +1550,9 @@ const T={hr:{
 "ft.photo":"Yachtfotos: © die Hersteller.",
 "ft.terms":"Nutzungsbedingungen",
 "ft.priv":"Datenschutz",
+"ft.pl":"Preislisten",
+"ft.gt":"Allgemeine Geschäftsbedingungen",
+"v.legal":"Die Arbeiten erfolgen nach den Allgemeinen Geschäftsbedingungen der T. Nautica Service d.o.o.",
 "ck.t":"Cookies",
 "ck.p":"Diese Website verwendet nur notwendige Cookies und Browserspeicher, die für den Betrieb und das Merken Ihrer Sprache erforderlich sind. Tracking- oder Werbe-Cookies setzen wir nicht ein.",
 "ck.ok":"Akzeptieren",
@@ -1560,7 +1581,12 @@ const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 const LBL={hr:{n:"Tvrtka",s:"Sjedište",c:"Hrvatska",v:"PDV ID",a:"Djelatnost",a1:"Prodaja jahti: zastupstvo i posredovanje",a2:"Servis i održavanje jahti",t:"Telefon"},
            en:{n:"Company",s:"Registered office",c:"Croatia",v:"VAT ID",a:"Activity",a1:"Yacht sales: dealership and brokerage",a2:"Yacht service and maintenance",t:"Phone"},
            de:{n:"Firma",s:"Sitz",c:"Kroatien",v:"USt-IdNr.",a:"Tätigkeit",a1:"Yachtverkauf: Handel und Vermittlung",a2:"Service und Wartung von Yachten",t:"Telefon"}};
+/* price lists and general terms of T. Nautica Service d.o.o.: the official files live in /assets/cjenik/ and /assets/uvjeti/ */
 const LEGAL={
+cjenici:{
+ hr:()=>"<h1>Cjenici i opći uvjeti poslovanja</h1><p class=\"lead\">T. Nautica Service d.o.o. · servis plovila i prodaja proizvoda · Marina Nautica Novigrad, Sv. Antona 15, 52466 Novigrad</p><h2>Cjenik usluga i proizvoda</h2><p>Službeni cjenik vrijedi od 7. 12. 2026. Sve cijene iskazane su u eurima; maloprodajna cijena uključuje PDV. Bazna cijena je cijena na dan 10. 9. 2026., a za proizvode i usluge uvedene kasnije cijena na dan uvođenja.</p><ul class=\"docs\"><li><a href=\"/assets/cjenik/Cjenik_2027_T_Nautica_Service_HR.pdf\">Cjenik 2027 · Hrvatski</a><span>PDF · 768 KB</span></li><li><a href=\"/assets/cjenik/Price_List_2027_T_Nautica_Service_EN.pdf\">Cjenik 2027 · English</a><span>PDF · 761 KB</span></li><li><a href=\"/assets/cjenik/Preisliste_2027_T_Nautica_Service_DE.pdf\">Cjenik 2027 · Deutsch</a><span>PDF · 768 KB</span></li></ul><h2>Cjenik u strojno čitljivom obliku</h2><p>Prodajno mjesto: Marina Nautica Novigrad. Objavljeno 7. 12. 2026. u 13:45.</p><ul class=\"docs\"><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_USLUGA_001_20261207_1345.csv\" download>Cjenik usluga</a><span>CSV · 1 KB</span></li><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_USLUGA_001_20261207_1345.xml\" download>Cjenik usluga</a><span>XML · 2 KB</span></li><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_ROBA_001_20261207_1345.csv\" download>Cjenik robe</a><span>CSV · 2 KB</span></li><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_ROBA_001_20261207_1345.xml\" download>Cjenik robe</a><span>XML · 14 KB</span></li></ul><h2 id=\"opci-uvjeti\">Opći uvjeti poslovanja</h2><p>Opći uvjeti poslovanja društva T. Nautica Service d.o.o. za servis, popravak i održavanje plovila. Mjerodavan je hrvatski izvornik; prijevodi služe lakšem razumijevanju.</p><ul class=\"docs\"><li><a href=\"/assets/uvjeti/Opci_uvjeti_poslovanja_T_Nautica_Service_HR.pdf\">Opći uvjeti poslovanja · Hrvatski</a><span>PDF · 425 KB</span></li><li><a href=\"/assets/uvjeti/General_Terms_and_Conditions_T_Nautica_Service_EN.pdf\">Opći uvjeti poslovanja · English</a><span>PDF · 457 KB</span></li><li><a href=\"/assets/uvjeti/Allgemeine_Geschaeftsbedingungen_T_Nautica_Service_DE.pdf\">Opći uvjeti poslovanja · Deutsch</a><span>PDF · 485 KB</span></li><li><a href=\"/assets/uvjeti/Condizioni_generali_di_contratto_T_Nautica_Service_IT.pdf\">Opći uvjeti poslovanja · Italiano</a><span>PDF · 468 KB</span></li></ul><p class=\"note\">Za proizvode i usluge koji nisu navedeni u cjeniku cijena se daje na upit.</p>",
+ en:()=>"<h1>Price lists and general terms</h1><p class=\"lead\">T. Nautica Service d.o.o. · vessel service and product sales · Marina Nautica Novigrad, Sv. Antona 15, 52466 Novigrad, Croatia</p><h2>Price list for services and products</h2><p>The official price list is valid from 7 December 2026. All prices are in euros; the retail price includes VAT. The base price is the price on 10 September 2026 or, for products and services introduced later, the price on the day they were introduced.</p><ul class=\"docs\"><li><a href=\"/assets/cjenik/Cjenik_2027_T_Nautica_Service_HR.pdf\">Price list 2027 · Hrvatski</a><span>PDF · 768 KB</span></li><li><a href=\"/assets/cjenik/Price_List_2027_T_Nautica_Service_EN.pdf\">Price list 2027 · English</a><span>PDF · 761 KB</span></li><li><a href=\"/assets/cjenik/Preisliste_2027_T_Nautica_Service_DE.pdf\">Price list 2027 · Deutsch</a><span>PDF · 768 KB</span></li></ul><h2>Price list in machine-readable form</h2><p>Point of sale: Marina Nautica Novigrad. Published on 7 December 2026 at 13:45. The files are in Croatian.</p><ul class=\"docs\"><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_USLUGA_001_20261207_1345.csv\" download>Price list of services</a><span>CSV · 1 KB</span></li><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_USLUGA_001_20261207_1345.xml\" download>Price list of services</a><span>XML · 2 KB</span></li><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_ROBA_001_20261207_1345.csv\" download>Price list of goods</a><span>CSV · 2 KB</span></li><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_ROBA_001_20261207_1345.xml\" download>Price list of goods</a><span>XML · 14 KB</span></li></ul><h2 id=\"opci-uvjeti\">General terms and conditions</h2><p>The General Terms and Conditions of Business of T. Nautica Service d.o.o. for vessel service, repair and maintenance. The Croatian original prevails; the translations are provided for convenience.</p><ul class=\"docs\"><li><a href=\"/assets/uvjeti/Opci_uvjeti_poslovanja_T_Nautica_Service_HR.pdf\">General terms and conditions · Hrvatski</a><span>PDF · 425 KB</span></li><li><a href=\"/assets/uvjeti/General_Terms_and_Conditions_T_Nautica_Service_EN.pdf\">General terms and conditions · English</a><span>PDF · 457 KB</span></li><li><a href=\"/assets/uvjeti/Allgemeine_Geschaeftsbedingungen_T_Nautica_Service_DE.pdf\">General terms and conditions · Deutsch</a><span>PDF · 485 KB</span></li><li><a href=\"/assets/uvjeti/Condizioni_generali_di_contratto_T_Nautica_Service_IT.pdf\">General terms and conditions · Italiano</a><span>PDF · 468 KB</span></li></ul><p class=\"note\">For products and services not included in the price list, the price is given on request.</p>",
+ de:()=>"<h1>Preislisten und Allgemeine Geschäftsbedingungen</h1><p class=\"lead\">T. Nautica Service d.o.o. · Bootsservice und Produktverkauf · Marina Nautica Novigrad, Sv. Antona 15, 52466 Novigrad, Kroatien</p><h2>Preisliste für Leistungen und Produkte</h2><p>Die offizielle Preisliste gilt ab dem 7. 12. 2026. Alle Preise in Euro; der Verkaufspreis enthält die Mehrwertsteuer. Der Basispreis ist der Preis am 10. 9. 2026 bzw. bei später eingeführten Produkten und Leistungen der Preis am Tag der Einführung.</p><ul class=\"docs\"><li><a href=\"/assets/cjenik/Cjenik_2027_T_Nautica_Service_HR.pdf\">Preisliste 2027 · Hrvatski</a><span>PDF · 768 KB</span></li><li><a href=\"/assets/cjenik/Price_List_2027_T_Nautica_Service_EN.pdf\">Preisliste 2027 · English</a><span>PDF · 761 KB</span></li><li><a href=\"/assets/cjenik/Preisliste_2027_T_Nautica_Service_DE.pdf\">Preisliste 2027 · Deutsch</a><span>PDF · 768 KB</span></li></ul><h2>Preisliste in maschinenlesbarer Form</h2><p>Verkaufsstelle: Marina Nautica Novigrad. Veröffentlicht am 7. 12. 2026 um 13:45 Uhr. Die Dateien sind in kroatischer Sprache.</p><ul class=\"docs\"><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_USLUGA_001_20261207_1345.csv\" download>Preisliste Leistungen</a><span>CSV · 1 KB</span></li><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_USLUGA_001_20261207_1345.xml\" download>Preisliste Leistungen</a><span>XML · 2 KB</span></li><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_ROBA_001_20261207_1345.csv\" download>Preisliste Waren</a><span>CSV · 2 KB</span></li><li><a href=\"/assets/cjenik/31234205407_SERVIS_PLOVILA_MARINA_NAUTICA_NOVIGRAD_01_CJENIK_ROBA_001_20261207_1345.xml\" download>Preisliste Waren</a><span>XML · 14 KB</span></li></ul><h2 id=\"opci-uvjeti\">Allgemeine Geschäftsbedingungen</h2><p>Die Allgemeinen Geschäftsbedingungen der T. Nautica Service d.o.o. für Service, Reparatur und Wartung von Booten. Maßgeblich ist das kroatische Original; die Übersetzungen dienen dem besseren Verständnis.</p><ul class=\"docs\"><li><a href=\"/assets/uvjeti/Opci_uvjeti_poslovanja_T_Nautica_Service_HR.pdf\">Allgemeine Geschäftsbedingungen · Hrvatski</a><span>PDF · 425 KB</span></li><li><a href=\"/assets/uvjeti/General_Terms_and_Conditions_T_Nautica_Service_EN.pdf\">Allgemeine Geschäftsbedingungen · English</a><span>PDF · 457 KB</span></li><li><a href=\"/assets/uvjeti/Allgemeine_Geschaeftsbedingungen_T_Nautica_Service_DE.pdf\">Allgemeine Geschäftsbedingungen · Deutsch</a><span>PDF · 485 KB</span></li><li><a href=\"/assets/uvjeti/Condizioni_generali_di_contratto_T_Nautica_Service_IT.pdf\">Allgemeine Geschäftsbedingungen · Italiano</a><span>PDF · 468 KB</span></li></ul><p class=\"note\">Für Produkte und Leistungen, die nicht in der Preisliste aufgeführt sind, wird der Preis auf Anfrage genannt.</p>"},
 impressum:{
  hr:l=>`<h1>Impressum</h1><h2>Izdavač i vlasnik web stranice · prodaja jahti</h2>${fill(CO,l)}<h2>Servis i održavanje</h2>${fill(CS,l)}<p>T. Nautica Service d.o.o. ovlašteni je zastupnik za sustav WATCHIT Eye za Hrvatsku i Crnu Goru te za proizvode Greencorp Marine za sjeverni Jadran.</p>
  <h2>Ured i radionica</h2><p>Marina Nautica Novigrad, Sv. Antona 15, 52466 Novigrad, Hrvatska</p>
@@ -1621,8 +1647,8 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const els=$$("[data-i18n]"), HR=new Map(els.map(e=>[e,e.innerHTML]));
 /* Every page has its own address: /  /yachts/  /yachts/<id>/  /service/  /products/  /impressum/  /terms/  /privacy/,
    and the same under /hr/ and /de/. The address decides the language and the view; build.py writes one HTML file per address. */
-const PATHS={ponuda:"yachts/",servis:"service/",proizvodi:"products/",about:"about/",impressum:"impressum/",uvjeti:"terms/",privatnost:"privacy/"};
-const LEG=["impressum","uvjeti","privatnost"], SECT=["top","prodaja","o-nama","kontakt"];
+const PATHS={ponuda:"yachts/",servis:"service/",proizvodi:"products/",about:"about/",impressum:"impressum/",uvjeti:"terms/",privatnost:"privacy/",cjenici:"price-lists/"};
+const LEG=["impressum","uvjeti","privatnost","cjenici"], SECT=["top","prodaja","o-nama","kontakt"];
 const seg=location.pathname.replace(/index\.html$/,"").split("/").filter(Boolean);
 let lang="en", filter="all";
 if(seg[0]==="hr"||seg[0]==="de")lang=seg.shift();
@@ -1630,13 +1656,15 @@ const VIEW=!seg.length?"home":seg[0]==="yachts"?(YACHTS.some(y=>y.id===seg[1])?s
 const url=(v,l=lang)=>{const p=l==="en"?"/":"/"+l+"/";
   if(v==="home"||v==="top")return p;if(PATHS[v])return p+PATHS[v];
   if(v==="watchit"||v==="greencorp")return p+PATHS.proizvodi+"#"+v;
+  if(v==="opci-uvjeti")return p+PATHS.cjenici+"#"+v;
   if(YACHTS.some(y=>y.id===v))return p+"yachts/"+v+"/";return p+"#"+v};
 /* links are written as #name in the markup and turned into real addresses here; a section of the page you are on stays a jump */
 function fixLinks(root=document){$$('a[href^="#"]',root).forEach(a=>{const v=a.getAttribute("href").slice(1);if(!v)return;
   if(SECT.includes(v)?VIEW==="home":(v==="watchit"||v==="greencorp")&&VIEW==="proizvodi")return;
+  if(v==="opci-uvjeti"&&VIEW==="cjenici")return;
   let u=url(v);if(a.dataset.filter&&a.dataset.filter!=="all")u+="#"+a.dataset.filter;a.setAttribute("href",u)})}
 /* addresses from the first version of the site (/#navetta-30, /#servis) lead to the new pages */
-if(VIEW==="home"){const h=decodeURIComponent(location.hash.slice(1));if(h&&(PATHS[h]||h==="watchit"||h==="greencorp"||YACHTS.some(y=>y.id===h)))location.replace(url(h))}
+if(VIEW==="home"){const h=decodeURIComponent(location.hash.slice(1));if(h&&(PATHS[h]||h==="watchit"||h==="greencorp"||h==="opci-uvjeti"||YACHTS.some(y=>y.id===h)))location.replace(url(h))}
 if(VIEW==="ponuda"&&["new","used"].includes(location.hash.slice(1)))filter=location.hash.slice(1);
 const BUILD=!!window.__BUILD; /* set by build.py while it writes the pages */
 const motionOK=!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver" in window;
@@ -1755,7 +1783,7 @@ function show(){
   const y=YACHTS.find(v=>v.id===VIEW), on={home:VIEW==="home",list:VIEW==="ponuda",detail:!!y,legal:LEG.includes(VIEW),svc:VIEW==="servis",prod:VIEW==="proizvodi",about:VIEW==="about"};
   for(const k in on){const m=$("#"+k);if(m)m.hidden=!on[k]}
   if(y&&$("#detail"))renderDetail(y);
-  if(on.legal&&$("#legal-body")){$("#legal-body").innerHTML=`<a class="back" href="#top">&larr; ${W[lang].backHome}</a>`+LEGAL[VIEW][lang](LBL[lang]);fixLinks($("#legal"))}
+  if(on.legal&&$("#legal-body")){$("#legal-body").innerHTML=`<a class="back" href="#top">&larr; ${W[lang].backHome}</a>`+LEGAL[VIEW][lang](LBL[lang]);fixLinks($("#legal"));const t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t&&$("#legal").contains(t))t.scrollIntoView()}
   bar();
 }
 function bar(){const b=$("#bar"),hero=$("#top");b.classList.toggle("solid",VIEW!=="home"||!hero||scrollY>hero.offsetHeight-90)}

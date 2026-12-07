@@ -26,8 +26,8 @@ SITE = "https://www.t-nautica.com"
 LANGS = ["en", "hr", "de"]
 LOCALE = {"en": "en_GB", "hr": "hr_HR", "de": "de_DE"}
 PATHS = {"home": "", "ponuda": "yachts/", "servis": "service/", "proizvodi": "products/", "about": "about/",
-         "impressum": "impressum/", "uvjeti": "terms/", "privatnost": "privacy/"}
-GENERATED_DIRS = ["yachts", "service", "products", "about", "impressum", "terms", "privacy", "hr", "de"]
+         "impressum": "impressum/", "uvjeti": "terms/", "privatnost": "privacy/", "cjenici": "price-lists/"}
+GENERATED_DIRS = ["yachts", "service", "products", "about", "impressum", "terms", "privacy", "price-lists", "hr", "de"]
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
 PORT = 8791
 
@@ -74,6 +74,9 @@ META = {
  "uvjeti": {"en": ("Terms of Use | T Nautica", "Terms of use of the T Nautica website."),
             "hr": ("Uvjeti korištenja | T Nautica", "Uvjeti korištenja web stranice T Nautica."),
             "de": ("Nutzungsbedingungen | T Nautica", "Nutzungsbedingungen der Website von T Nautica.")},
+ "cjenici": {"en": ("Price Lists and General Terms | T. Nautica Service", "Official price list for services and products of T. Nautica Service d.o.o. with base prices, in PDF, CSV and XML, and the company's general terms and conditions."),
+             "hr": ("Cjenici i opći uvjeti poslovanja | T. Nautica Service", "Službeni cjenik usluga i proizvoda društva T. Nautica Service d.o.o. s baznim cijenama, u PDF, CSV i XML obliku, te opći uvjeti poslovanja."),
+             "de": ("Preislisten und AGB | T. Nautica Service", "Offizielle Preisliste für Leistungen und Produkte der T. Nautica Service d.o.o. mit Basispreisen, als PDF, CSV und XML, sowie die Allgemeinen Geschäftsbedingungen.")},
  "privatnost": {"en": ("Privacy | T Nautica", "How T Nautica handles personal data on this website."),
                 "hr": ("Privatnost | T Nautica", "Kako T Nautica postupa s osobnim podacima na ovoj web stranici."),
                 "de": ("Datenschutz | T Nautica", "Wie T Nautica auf dieser Website mit personenbezogenen Daten umgeht.")},
@@ -290,7 +293,7 @@ def main():
                 assert seen == {"lang": l, "view": v}, (l, v, seen)
                 snap = page.evaluate(SNAPSHOT)
                 assert snap.count("<main") == 1, (l, v, snap.count("<main"))
-                assert not re.search(r'href="#(?!top|prodaja|o-nama|kontakt|watchit|greencorp)[^"]', snap), (l, v, "unresolved # link")
+                assert not re.search(r'href="#(?!top|prodaja|o-nama|kontakt|watchit|greencorp|opci-uvjeti)[^"]', snap), (l, v, "unresolved # link")
                 title, desc, head = head_for(v, l, yachts, facts, js_name)
                 out = finish(snap, title, desc, head, js_name)
                 dest = os.path.join(ROOT, path(v, l).lstrip("/"), "index.html")
@@ -337,7 +340,8 @@ def main():
           "## Company details", "",
           "- T. Nautica d.o.o., Špinel 17G, 52470 Umag, Croatia, OIB 67110434673, VAT ID HR67110434673",
           "- T. Nautica Service d.o.o., Špinel 17G, 52470 Umag, Croatia, OIB 31234205407, VAT ID HR31234205407",
-          f"- Impressum: {SITE}/impressum/", ""]
+          f"- Impressum: {SITE}/impressum/",
+          f"- Price lists (PDF, CSV, XML) and general terms of T. Nautica Service d.o.o.: {SITE}/price-lists/", ""]
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(L))
 
     open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write("""<!DOCTYPE html>

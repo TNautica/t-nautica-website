@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<cjenik_usluga oib="31234205407" prodajno_mjesto="Marina Nautica Novigrad" datum="2026-12-07" valuta="EUR">
+  <usluga>
+    <naziv_usluge>Satnica - tehničar</naziv_usluge>
+    <maloprodajna_cijena>75,00</maloprodajna_cijena>
+    <posebni_oblik_prodaje>NE</posebni_oblik_prodaje>
+    <bazna_cijena>75,00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv_usluge>Satnica - mehaničar</naziv_usluge>
+    <maloprodajna_cijena>81,25</maloprodajna_cijena>
+    <posebni_oblik_prodaje>NE</posebni_oblik_prodaje>
+    <bazna_cijena>81,25</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv_usluge>Satnica - električar</naziv_usluge>
+    <maloprodajna_cijena>81,25</maloprodajna_cijena>
+    <posebni_oblik_prodaje>NE</posebni_oblik_prodaje>
+    <bazna_cijena>81,25</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv_usluge>Satnica - serviser klima uređaja</naziv_usluge>
+    <maloprodajna_cijena>81,25</maloprodajna_cijena>
+    <posebni_oblik_prodaje>NE</posebni_oblik_prodaje>
+    <bazna_cijena>81,25</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv_usluge>Satnica - laminater / gelcoat</naziv_usluge>
+    <maloprodajna_cijena>81,25</maloprodajna_cijena>
+    <posebni_oblik_prodaje>NE</posebni_oblik_prodaje>
+    <bazna_cijena>81,25</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv_usluge>Satnica - stolar</naziv_usluge>
+    <maloprodajna_cijena>81,25</maloprodajna_cijena>
+    <posebni_oblik_prodaje>NE</posebni_oblik_prodaje>
+    <bazna_cijena>81,25</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv_usluge>Satnica - pomoćni radnik</naziv_usluge>
+    <maloprodajna_cijena>56,25</maloprodajna_cijena>
+    <posebni_oblik_prodaje>NE</posebni_oblik_prodaje>
+    <bazna_cijena>56,25</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv_usluge>Izlazak na teren izvan Marine Nautica Novigrad (1 km)</naziv_usluge>
+    <maloprodajna_cijena>0,88</maloprodajna_cijena>
+    <posebni_oblik_prodaje>NE</posebni_oblik_prodaje>
+    <bazna_cijena>0,88</bazna_cijena>
+  </usluga>
+</cjenik_usluga>

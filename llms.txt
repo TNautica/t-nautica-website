@@ -41,3 +41,4 @@ Page: https://www.t-nautica.com/products/ . T. Nautica Service d.o.o. is the aut
 - T. Nautica d.o.o., Špinel 17G, 52470 Umag, Croatia, OIB 67110434673, VAT ID HR67110434673
 - T. Nautica Service d.o.o., Špinel 17G, 52470 Umag, Croatia, OIB 31234205407, VAT ID HR31234205407
 - Impressum: https://www.t-nautica.com/impressum/
+- Price lists (PDF, CSV, XML) and general terms of T. Nautica Service d.o.o.: https://www.t-nautica.com/price-lists/
