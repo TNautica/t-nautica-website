@@ -689,15 +689,15 @@ const T={hr:{
 const W={
  hr:{back:"Ponuda jahti",askT:"Tražite određeni model?",askP:"Recite nam koju jahtu tražite i pripremit ćemo prijedloge prema vašim željama i budžetu.",askB:"Pošaljite upit",empty:"Oglasi rabljenih jahti uskoro će biti objavljeni ovdje. Za aktualnu ponudu javite nam se.",
      tagNew:"Nova jahta · lager",tagUsed:"Rabljena jahta",reserved:"Rezervirano",sold:"Prodano",view:"Pogledajte jahtu",fee:"Posrednička provizija nije uključena u prodajnu cijenu.",theYacht:"Jahta",glance:"Ukratko",layout:"Raspored",layoutH:"Nacrti i raspored",spec:"Specifikacija",specH:"Tehnički podaci",eq:"Oprema ove jahte",eqH:"Oprema i značajke",
-     price:"Cijena",offer:"Zatražite ponudu i razgled",bro:"Brošura (PDF)",also:"Ovaj oglas možete pronaći i na:",subj:"Upit",base:"Bazna cijena",prev:"Prethodna fotografija",next:"Sljedeća fotografija",close:"Zatvori",full:"Prikaži fotografije na cijelom zaslonu",copied:"Kopirano",fill:"Molimo upišite ime, e-mail i poruku.",
+     price:"Cijena",offer:"Zatražite ponudu i razgled",bro:"Brošura (PDF)",also:"Ovaj oglas možete pronaći i na:",subj:"Upit",fb:{maker:"Brodogradilište",allM:"Sva brodogradilišta",len:"Duljina",price:"Cijena",year:"Godina",any:"Sve",sort:"Poredaj",upTo:"do",over:"više od",yr:y=>"od "+y+".",prices:["do 500.000 €","500.000 € – 1 mil. €","1 – 3 mil. €","više od 3 mil. €"],reset:"Poništi filtere",count:(n,t)=>"Prikazano "+n+" / "+t,sorts:["Preporučeno","Cijena: od najniže","Cijena: od najviše","Duljina: od najveće","Godina: od najnovije"],none:"Nijedna jahta ne odgovara odabranim filterima."},base:"Bazna cijena",prev:"Prethodna fotografija",next:"Sljedeća fotografija",close:"Zatvori",full:"Prikaži fotografije na cijelom zaslonu",copied:"Kopirano",fill:"Molimo upišite ime, e-mail i poruku.",
      mName:"Ime",mTel:"Telefon",mRe:"Upit se odnosi na",sending:"Šaljem…",sent:"Hvala. Vaš upit je poslan, javit ćemo vam se u najkraćem roku.",fail:"Upit nije moguće poslati. Molimo pošaljite ga e-poštom na adresu ispod ili pokušajte ponovno.",backHome:"Natrag na početnu"},
  en:{back:"Yachts for sale",askT:"Looking for a particular model?",askP:"Tell us which yacht you are looking for and we will prepare suggestions to match your wishes and budget.",askB:"Send an enquiry",empty:"Pre-owned listings will be published here shortly. Contact us for the current offer.",
      tagNew:"New yacht · stock",tagUsed:"Pre-owned yacht",reserved:"Reserved",sold:"Sold",view:"View the yacht",fee:"Broker fee is not included in the selling price.",theYacht:"The yacht",glance:"At a glance",layout:"Layout",layoutH:"Drawings and layout",spec:"Specification",specH:"Technical data",eq:"Equipment of this yacht",eqH:"Equipment and features",
-     price:"Price",offer:"Request an offer and viewing",bro:"Brochure (PDF)",also:"This listing also appears on:",subj:"Enquiry",base:"Base price under Croatian price-display rules",prev:"Previous photo",next:"Next photo",close:"Close",full:"View photos full screen",copied:"Copied",fill:"Please enter your name, e-mail and message.",
+     price:"Price",offer:"Request an offer and viewing",bro:"Brochure (PDF)",also:"This listing also appears on:",subj:"Enquiry",fb:{maker:"Builder",allM:"All builders",len:"Length",price:"Price",year:"Year",any:"Any",sort:"Sort by",upTo:"up to",over:"over",yr:y=>y+" or newer",prices:["up to € 500,000","€ 500,000 – 1 million","€ 1 – 3 million","over € 3 million"],reset:"Reset filters",count:(n,t)=>"Showing "+n+" of "+t,sorts:["Recommended","Price: low to high","Price: high to low","Length: longest first","Year: newest first"],none:"No yacht matches the selected filters."},base:"Base price under Croatian price-display rules",prev:"Previous photo",next:"Next photo",close:"Close",full:"View photos full screen",copied:"Copied",fill:"Please enter your name, e-mail and message.",
      mName:"Name",mTel:"Phone",mRe:"Enquiry about",sending:"Sending…",sent:"Thank you. Your enquiry has been sent and we will reply as soon as possible.",fail:"The enquiry could not be sent. Please e-mail it to the address below or try again.",backHome:"Back to home"},
  de:{back:"Yachtangebot",askT:"Suchen Sie ein bestimmtes Modell?",askP:"Sagen Sie uns, welche Yacht Sie suchen, und wir bereiten Vorschläge nach Ihren Wünschen und Ihrem Budget vor.",askB:"Anfrage senden",empty:"Inserate für Gebrauchtyachten werden hier in Kürze veröffentlicht. Für das aktuelle Angebot kontaktieren Sie uns.",
      tagNew:"Neue Yacht · Lager",tagUsed:"Gebrauchtyacht",reserved:"Reserviert",sold:"Verkauft",view:"Yacht ansehen",fee:"Die Maklerprovision ist im Verkaufspreis nicht enthalten.",theYacht:"Die Yacht",glance:"Auf einen Blick",layout:"Layout",layoutH:"Zeichnungen und Aufteilung",spec:"Spezifikation",specH:"Technische Daten",eq:"Ausstattung dieser Yacht",eqH:"Ausstattung und Merkmale",
-     price:"Preis",offer:"Angebot und Besichtigung anfragen",bro:"Broschüre (PDF)",also:"Dieses Inserat finden Sie auch auf:",subj:"Anfrage",base:"Basispreis nach kroatischer Preisangabenvorschrift",prev:"Vorheriges Foto",next:"Nächstes Foto",close:"Schließen",full:"Fotos im Vollbild ansehen",copied:"Kopiert",fill:"Bitte Name, E-Mail und Nachricht eingeben.",
+     price:"Preis",offer:"Angebot und Besichtigung anfragen",bro:"Broschüre (PDF)",also:"Dieses Inserat finden Sie auch auf:",subj:"Anfrage",fb:{maker:"Werft",allM:"Alle Werften",len:"Länge",price:"Preis",year:"Baujahr",any:"Alle",sort:"Sortieren",upTo:"bis",over:"über",yr:y=>"ab "+y,prices:["bis 500.000 €","500.000 € – 1 Mio. €","1 – 3 Mio. €","über 3 Mio. €"],reset:"Filter zurücksetzen",count:(n,t)=>n+" von "+t+" Yachten",sorts:["Empfohlen","Preis: aufsteigend","Preis: absteigend","Länge: absteigend","Baujahr: neueste zuerst"],none:"Keine Yacht entspricht den gewählten Filtern."},base:"Basispreis nach kroatischer Preisangabenvorschrift",prev:"Vorheriges Foto",next:"Nächstes Foto",close:"Schließen",full:"Fotos im Vollbild ansehen",copied:"Kopiert",fill:"Bitte Name, E-Mail und Nachricht eingeben.",
      mName:"Name",mTel:"Telefon",mRe:"Anfrage zu",sending:"Wird gesendet…",sent:"Vielen Dank. Ihre Anfrage wurde gesendet, wir melden uns so bald wie möglich.",fail:"Die Anfrage konnte nicht gesendet werden. Bitte senden Sie sie per E-Mail an die Adresse unten oder versuchen Sie es erneut.",backHome:"Zurück zur Startseite"}};
 
 /* ============================ LEGAL TEXTS ============================ */
@@ -805,18 +805,36 @@ function setLang(l){
   lang=l;document.documentElement.lang=l;
   els.forEach(e=>{const k=e.dataset.i18n;e.innerHTML=l==="en"?HR.get(e):(T[l][k]??HR.get(e))});
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
-  renderGrid();show();fixLinks();
+  fillBar();renderGrid();show();fixLinks();
 }
 
+/* Filter bar of the offer page. Length and year are read from the listing itself (first fact, first year in the English line), so a new yacht needs no extra data.
+   The choice is kept for the visit while moving between the list and the yachts; arriving from another page starts with the full offer. */
+const LEN=y=>parseFloat((y.facts.en[0].match(/\d+(\.\d+)?/)||[0])[0]), YEAR=y=>+((y.line.en.match(/\b(19|20)\d{2}\b/)||[0])[0]);
+const FB={maker:"",len:"",price:"",year:"",sort:""}, FLEN=[[0,12],[12,18],[18,24],[24,0]], FPRICE=[[0,5e5],[5e5,1e6],[1e6,3e6],[3e6,0]], FYEAR=[2025,2020,2015,2005];
+try{const nav=(performance.getEntriesByType("navigation")[0]||{}).type;
+  if(VIEW==="ponuda"&&(nav==="back_forward"||nav==="reload"||/\/yachts\//.test(document.referrer)))Object.assign(FB,JSON.parse(sessionStorage.getItem("tn-filters")||"{}"))}catch(e){}
+function fillBar(){const f=$("#fbar");if(!f)return;const w=W[lang].fb, rng=(a,b,fmt)=>!a?w.upTo+" "+fmt(b):!b?w.over+" "+fmt(a):fmt(a)+" – "+fmt(b), m=n=>n+" m", mr=(a,b)=>a&&b?a+" – "+b+" m":rng(a,b,m),
+    opt=(v,t)=>`<option value="${esc(String(v))}">${esc(t)}</option>`, set=(n,label,h)=>{const s=f.elements[n];s.previousElementSibling.textContent=label;s.setAttribute("aria-label",label);s.innerHTML=h;s.value=FB[n];if(s.value!==FB[n]){FB[n]="";s.value=""}};
+  set("maker",w.maker,opt("",w.allM)+[...new Set(YACHTS.map(y=>y.maker))].sort().map(v=>opt(v,v)).join(""));
+  set("len",w.len,opt("",w.any)+FLEN.map(([a,b],i)=>opt(i,mr(a,b))).join(""));
+  set("price",w.price,opt("",w.any)+FPRICE.map((r,i)=>opt(i,w.prices[i])).join(""));
+  set("year",w.year,opt("",w.any)+FYEAR.map(v=>opt(v,w.yr(v))).join(""));
+  set("sort",w.sort,w.sorts.map((t,i)=>opt(i||"",t)).join(""));$("#freset").textContent=w.reset}
+const inR=(v,[a,b])=>v>=a&&(!b||v<b);
 function renderGrid(){
-  const w=W[lang], rank=y=>({reserved:1,sold:2}[y.status]||0), list=YACHTS.filter(y=>filter==="all"||y.cat===filter).sort((a,b)=>rank(a)-rank(b));
+  const w=W[lang], rank=y=>({reserved:1,sold:2}[y.status]||0), pool=YACHTS.filter(y=>filter==="all"||y.cat===filter),
+    list=pool.filter(y=>(!FB.maker||y.maker===FB.maker)&&(FB.len===""||inR(LEN(y),FLEN[FB.len]))&&(FB.price===""||inR(y.price,FPRICE[FB.price]))&&(!FB.year||YEAR(y)>=+FB.year))
+      .sort((a,b)=>rank(a)-rank(b)||({1:a.price-b.price,2:b.price-a.price,3:LEN(b)-LEN(a),4:YEAR(b)-YEAR(a)}[FB.sort]||0));
   const g=$("#grid");if(!g)return;
+  const fb=$("#fbar");if(fb){const act=["maker","len","price","year"].filter(k=>FB[k]!=="");$("#fcount").textContent=w.fb.count(list.length,pool.length);$("#freset").hidden=!act.length&&!FB.sort;
+    ["maker","len","price","year","sort"].forEach(k=>fb.elements[k].parentNode.classList.toggle("on",FB[k]!==""));try{sessionStorage.setItem("tn-filters",JSON.stringify(FB))}catch(e){}}
   let h=list.map(y=>`<a class="card" href="${url(y.id)}">
     <div class="ph"><img src="${y.dir}card.jpg" alt="${esc(y.maker+" "+y.name)}" loading="lazy"><span class="tag">${y.cat==="new"?w.tagNew:w.tagUsed}</span>${rank(y)?`<span class="tag st">${w[y.status]}</span>`:""}</div>
     <div class="bd"><span class="mk">${esc(y.maker)}</span><h3>${esc(y.name)}</h3>
       <div class="facts">${tx(y.facts).map(f=>`<span>${esc(f)}</span>`).join("")}</div>
       <div class="pr">${y.status==="sold"?`<b>${w.sold}</b>`:`<b>${money(y.price)}</b><small>${esc(tx(y.priceNote))}</small>${y.fee?`<small>${w.fee}</small>`:""}`}</div></div></a>`).join("");
-  if(!list.length)h=`<p class="empty">${w.empty}</p>`;
+  if(!list.length)h=`<p class="empty">${pool.length?w.fb.none:w.empty}</p>`;
   h+=`<a class="card ask" href="#kontakt" data-topic="sales"><span class="eyebrow">T Nautica</span><h3>${w.askT}</h3><p>${w.askP}</p><span class="more">${w.askB}</span></a>`;
   g.innerHTML=h;fixLinks(g);watch(g,".card");
 }
@@ -924,6 +942,10 @@ document.addEventListener("click",e=>{
   if(a.matches("#detail a.back")&&history.length>1){try{if(new URL(document.referrer).pathname===url("ponuda")){e.preventDefault();history.back()}}catch(err){}}
 });
 $$(".split article[data-go]").forEach(a=>a.addEventListener("click",e=>{if(!e.target.closest("a"))location.href=url(a.dataset.go)}));
+$("#fbar")?.addEventListener("change",e=>{const n=e.target.name;if(!(n in FB))return;FB[n]=e.target.value;renderGrid()});
+$("#fbar")?.addEventListener("submit",e=>e.preventDefault());
+addEventListener("pageshow",()=>{const f=$("#fbar");if(f)for(const k in FB)f.elements[k].value=FB[k]});
+$("#freset")?.addEventListener("click",()=>{for(const k in FB)FB[k]="";fillBar();renderGrid()});
 function syncChips(){$$(".chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filter))}
 $(".chips")?.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;syncChips();renderGrid();history.replaceState(null,"",filter==="all"?location.pathname:"#"+filter)});
 if(VIEW==="ponuda")addEventListener("hashchange",()=>{const h=location.hash.slice(1);filter=["new","used"].includes(h)?h:"all";syncChips();renderGrid()});
