@@ -678,15 +678,15 @@ const T={hr:{
 const W={
  hr:{back:"Ponuda jahti",askT:"Tražite određeni model?",askP:"Recite nam koju jahtu tražite i pripremit ćemo prijedloge prema vašim željama i budžetu.",askB:"Pošaljite upit",empty:"Oglasi rabljenih jahti uskoro će biti objavljeni ovdje. Za aktualnu ponudu javite nam se.",
      tagNew:"Nova jahta · lager",tagUsed:"Rabljena jahta",reserved:"Rezervirano",sold:"Prodano",view:"Pogledajte jahtu",fee:"Posrednička provizija nije uključena u prodajnu cijenu.",theYacht:"Jahta",glance:"Ukratko",layout:"Raspored",layoutH:"Nacrti i raspored",spec:"Specifikacija",specH:"Tehnički podaci",eq:"Oprema ove jahte",eqH:"Oprema i značajke",
-     price:"Cijena",offer:"Zatražite ponudu i razgled",bro:"Brošura (PDF)",also:"Ovaj oglas možete pronaći i na:",subj:"Upit",prev:"Prethodna fotografija",next:"Sljedeća fotografija",copied:"Kopirano",fill:"Molimo upišite ime, e-mail i poruku.",
+     price:"Cijena",offer:"Zatražite ponudu i razgled",bro:"Brošura (PDF)",also:"Ovaj oglas možete pronaći i na:",subj:"Upit",prev:"Prethodna fotografija",next:"Sljedeća fotografija",close:"Zatvori",full:"Prikaži fotografije na cijelom zaslonu",copied:"Kopirano",fill:"Molimo upišite ime, e-mail i poruku.",
      mName:"Ime",mTel:"Telefon",mRe:"Upit se odnosi na",sending:"Šaljem…",sent:"Hvala. Vaš upit je poslan, javit ćemo vam se u najkraćem roku.",fail:"Upit nije moguće poslati. Molimo pošaljite ga e-poštom na adresu ispod ili pokušajte ponovno.",backHome:"Natrag na početnu"},
  en:{back:"Yachts for sale",askT:"Looking for a particular model?",askP:"Tell us which yacht you are looking for and we will prepare suggestions to match your wishes and budget.",askB:"Send an enquiry",empty:"Pre-owned listings will be published here shortly. Contact us for the current offer.",
      tagNew:"New yacht · stock",tagUsed:"Pre-owned yacht",reserved:"Reserved",sold:"Sold",view:"View the yacht",fee:"Broker fee is not included in the selling price.",theYacht:"The yacht",glance:"At a glance",layout:"Layout",layoutH:"Drawings and layout",spec:"Specification",specH:"Technical data",eq:"Equipment of this yacht",eqH:"Equipment and features",
-     price:"Price",offer:"Request an offer and viewing",bro:"Brochure (PDF)",also:"This listing also appears on:",subj:"Enquiry",prev:"Previous photo",next:"Next photo",copied:"Copied",fill:"Please enter your name, e-mail and message.",
+     price:"Price",offer:"Request an offer and viewing",bro:"Brochure (PDF)",also:"This listing also appears on:",subj:"Enquiry",prev:"Previous photo",next:"Next photo",close:"Close",full:"View photos full screen",copied:"Copied",fill:"Please enter your name, e-mail and message.",
      mName:"Name",mTel:"Phone",mRe:"Enquiry about",sending:"Sending…",sent:"Thank you. Your enquiry has been sent and we will reply as soon as possible.",fail:"The enquiry could not be sent. Please e-mail it to the address below or try again.",backHome:"Back to home"},
  de:{back:"Yachtangebot",askT:"Suchen Sie ein bestimmtes Modell?",askP:"Sagen Sie uns, welche Yacht Sie suchen, und wir bereiten Vorschläge nach Ihren Wünschen und Ihrem Budget vor.",askB:"Anfrage senden",empty:"Inserate für Gebrauchtyachten werden hier in Kürze veröffentlicht. Für das aktuelle Angebot kontaktieren Sie uns.",
      tagNew:"Neue Yacht · Lager",tagUsed:"Gebrauchtyacht",reserved:"Reserviert",sold:"Verkauft",view:"Yacht ansehen",fee:"Die Maklerprovision ist im Verkaufspreis nicht enthalten.",theYacht:"Die Yacht",glance:"Auf einen Blick",layout:"Layout",layoutH:"Zeichnungen und Aufteilung",spec:"Spezifikation",specH:"Technische Daten",eq:"Ausstattung dieser Yacht",eqH:"Ausstattung und Merkmale",
-     price:"Preis",offer:"Angebot und Besichtigung anfragen",bro:"Broschüre (PDF)",also:"Dieses Inserat finden Sie auch auf:",subj:"Anfrage",prev:"Vorheriges Foto",next:"Nächstes Foto",copied:"Kopiert",fill:"Bitte Name, E-Mail und Nachricht eingeben.",
+     price:"Preis",offer:"Angebot und Besichtigung anfragen",bro:"Broschüre (PDF)",also:"Dieses Inserat finden Sie auch auf:",subj:"Anfrage",prev:"Vorheriges Foto",next:"Nächstes Foto",close:"Schließen",full:"Fotos im Vollbild ansehen",copied:"Kopiert",fill:"Bitte Name, E-Mail und Nachricht eingeben.",
      mName:"Name",mTel:"Telefon",mRe:"Anfrage zu",sending:"Wird gesendet…",sent:"Vielen Dank. Ihre Anfrage wurde gesendet, wir melden uns so bald wie möglich.",fail:"Die Anfrage konnte nicht gesendet werden. Bitte senden Sie sie per E-Mail an die Adresse unten oder versuchen Sie es erneut.",backHome:"Zurück zur Startseite"}};
 
 /* ============================ LEGAL TEXTS ============================ */
@@ -803,6 +803,42 @@ function renderGrid(){
   g.innerHTML=h;fixLinks(g);watch(g,".card");
 }
 
+/* Photo viewer: LB.open(items, index, onClose). items = [{src, cap}]. Arrows, swipe, thumbnails, Esc, and the phone's back button closes it. */
+const LB=(()=>{
+  const el=$("#lb");if(!el)return{open(){}};
+  const img=$("figure img",el),cap=$("#lb-cap"),ct=$("#lb-ct"),strip=$("#lb-strip");
+  let items=[],i=0,done=null,pushed=false,last=null,x0=null,y0=null;
+  const at=k=>{i=(k+items.length)%items.length;const it=items[i];img.style.opacity=0;
+    const pre=new Image();pre.onload=pre.onerror=()=>{if(items[i]!==it)return;img.src=it.src;img.alt=it.cap;img.style.opacity=1};pre.src=it.src;
+    cap.textContent=it.cap;ct.textContent=(i+1)+" / "+items.length;
+    [...strip.children].forEach((b,j)=>j===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));
+    const t=strip.children[i];if(t)strip.scrollTo({left:t.offsetLeft-(strip.clientWidth-t.offsetWidth)/2,behavior:"smooth"});
+    if(items.length>1)new Image().src=items[(i+1)%items.length].src};
+  const close=fromBack=>{if(!el.classList.contains("on"))return;el.classList.remove("on");document.documentElement.style.overflow="";
+    setTimeout(()=>{el.hidden=true;img.removeAttribute("src");strip.innerHTML=""},280);
+    const p=pushed;pushed=false;if(p&&!fromBack)history.back();
+    if(done)done(i);if(last&&last.focus)last.focus({preventScroll:true})};
+  const open=(list,k,onClose)=>{if(!list.length)return;items=list;done=onClose||null;last=document.activeElement;const w=W[lang];
+    $(".x",el).setAttribute("aria-label",w.close);$(".p",el).setAttribute("aria-label",w.prev);$(".n",el).setAttribute("aria-label",w.next);
+    strip.innerHTML=list.map((it,j)=>`<button type="button" data-i="${j}" aria-label="${esc(it.cap)}"><img src="${it.src}" alt="" loading="lazy"></button>`).join("");
+    strip.hidden=list.length<2;$(".p",el).hidden=$(".n",el).hidden=list.length<2;
+    el.hidden=false;document.documentElement.style.overflow="hidden";at(k);
+    requestAnimationFrame(()=>{el.classList.add("on");$(".x",el).focus({preventScroll:true})});
+    try{history.pushState({lb:1},"");pushed=true}catch(e){}};
+  $(".x",el).onclick=()=>close();$(".p",el).onclick=()=>at(i-1);$(".n",el).onclick=()=>at(i+1);
+  strip.onclick=e=>{const b=e.target.closest("button");if(b)at(+b.dataset.i)};
+  el.addEventListener("click",e=>{if(!e.target.closest("button,img,figcaption"))close()});
+  addEventListener("popstate",()=>close(true));
+  addEventListener("keydown",e=>{if(el.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")at(i-1);else if(e.key==="ArrowRight")at(i+1);
+    else if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([hidden])")].filter(b=>b.offsetParent),a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+  el.addEventListener("touchstart",e=>{if(e.touches.length===1&&!e.target.closest(".strip")){x0=e.touches[0].clientX;y0=e.touches[0].clientY}else x0=null},{passive:true});
+  el.addEventListener("touchmove",e=>{if(!e.target.closest(".strip"))e.preventDefault()},{passive:false});
+  el.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)at(dx<0?i+1:i-1)});
+  return{open};
+})();
+
 function renderDetail(y){
   const w=W[lang], row=([k,v])=>`<tr><th scope="row">${esc(tx(k))}</th><td>${esc(tx(v))}</td></tr>`;
   $("#detail").innerHTML=`
@@ -815,6 +851,7 @@ function renderDetail(y){
     <div class="gal" id="gal" tabindex="0" aria-label="${esc(y.name)}">${y.gallery.map(([f,c,p],i)=>`<figure${p?` class="fit" style="--bg:url('${y.dir}${f}')"`:""}><img src="${y.dir}${f}" alt="${esc(tx(c))}" ${i?'loading="lazy"':""}><figcaption>${esc(tx(c))}</figcaption></figure>`).join("")}</div>
     <button class="nv pv" type="button" aria-label="${w.prev}">&#8592;</button><button class="nv nx" type="button" aria-label="${w.next}">&#8594;</button>
     <span class="ct" id="gct">1 / ${y.gallery.length}</span>
+    <button class="fs" type="button" aria-label="${w.full}" title="${w.full}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
   </div>
   <div class="thumbs" id="thumbs">${y.gallery.map(([f,c],i)=>`<button type="button" data-i="${i}" aria-label="${esc(tx(c))}" ${i?"":'aria-current="true"'}><img src="${y.dir}${f}" alt="" loading="lazy"></button>`).join("")}</div>
   <div class="d-chips"><div class="wrap">${y.chips.map(([k,v])=>`<div><span>${esc(tx(k))}</span><b>${esc(tx(v))}</b></div>`).join("")}</div></div>
@@ -841,6 +878,12 @@ function renderDetail(y){
   $(".nv.pv").onclick=()=>go(cur()-1);$(".nv.nx").onclick=()=>go(cur()+1);
   gal.onkeydown=e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(cur()-1)}if(e.key==="ArrowRight"){e.preventDefault();go(cur()+1)}};
   $("#thumbs").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};
+  /* full-screen viewer: every photo of this yacht, then its plans; closing returns to the listing where the visitor was */
+  const shots=[...y.gallery.map(([f,c])=>({src:y.dir+f,cap:tx(c)})),...y.plans.map(([f,c])=>({src:y.dir+f,cap:tx(c)}))];
+  const view=i=>LB.open(shots,i,k=>{if(k<n)gal.scrollTo({left:gal.clientWidth*k})});
+  gal.onclick=e=>{const f=e.target.closest("figure");if(f)view([...gal.children].indexOf(f))};
+  $(".gal-wrap .fs").onclick=()=>view(cur());
+  $$("#detail .plans figure").forEach((f,j)=>f.onclick=()=>view(n+j));
   gal.onscroll=()=>{const i=cur();$("#gct").textContent=(i+1)+" / "+n;$$("#thumbs button").forEach((b,j)=>j===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"))};
 }
 
