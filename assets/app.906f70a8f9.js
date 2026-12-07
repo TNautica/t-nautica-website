@@ -420,7 +420,7 @@ const T={hr:{
 "v.9p":"Preinake, obnova i sanacija oštećenja.",
 "v.end":"Opišite nam jahtu i radove, a mi pripremamo ponudu.",
 "v.cta":"Zatražite ponudu za servis",
-"a.e":"O nama",
+"a.e":"O nama","a.more":"Više o nama","c.amap":"Otvori u Apple kartama","ab.h":"Prodaja i servis jahti pod jednim brandom","ab.lead":"T Nautica je brand pod kojim djeluju dvije specijalizirane tvrtke u Istri. Jedna prodaje jahte, a druga brine o njima, pa vlasnik jahte ima jednog partnera od prvog razgleda do redovnog održavanja.","ab.s.e":"Prodaja jahti","ab.s.p":"Bavi se isključivo prodajom jahti: zastupnik je novih i posrednik rabljenih plovila. Svaku jahtu u ponudi predstavljamo s potpunom specifikacijom, fotografijama i brošurom, a kupca i prodavatelja pratimo od prve ponude do primopredaje.","ab.v.e":"Servis i održavanje","ab.v.p":"Redovita briga, zimovanje, popravci i obnova jahti naših klijenata tijekom cijele godine, duž cijele jadranske obale. Ovlašteni zastupnik za sustav WATCHIT Eye u Hrvatskoj i Crnoj Gori te za proizvode Greencorp Marine na sjevernom Jadranu.","ab.v.l1":"Servisni radovi","ab.v.l2":"Proizvodi i sustavi","ab.cap":"Održavanje u tijeku · T Nautica Service","ab.f.e":"Gdje nas možete naći","ab.f.h":"Ured i radionica u Marini Nautica Novigrad","ab.f.p":"Dobrodošli ste u naš ured u marini. Razgledavanje jahti i termine servisa dogovaramo unaprijed, kako bismo imali vremena za vas.","ab.f.c":"Pošaljite upit",
 "a.h":"Jedan brand za prodaju i brigu o jahti",
 "a.p1":"T Nautica je brand pod kojim djeluju dvije specijalizirane tvrtke.",
 "a.p2":"T. Nautica d.o.o. bavi se isključivo prodajom jahti, kao zastupnik novih i posrednik rabljenih plovila. T. Nautica Service d.o.o. zadužena je za servis i održavanje jahti naših klijenata.",
@@ -583,7 +583,7 @@ const T={hr:{
 "v.9p":"Umbauten, Erneuerung und Schadensbehebung.",
 "v.end":"Beschreiben Sie uns Yacht und Arbeiten, wir erstellen ein Angebot.",
 "v.cta":"Serviceangebot anfordern",
-"a.e":"Über uns",
+"a.e":"Über uns","a.more":"Mehr über uns","c.amap":"In Apple Karten öffnen","ab.h":"Yachtverkauf und Yachtservice unter einer Marke","ab.lead":"T Nautica ist die gemeinsame Marke zweier spezialisierter Unternehmen in Istrien. Das eine verkauft Yachten, das andere betreut sie, sodass der Eigner von der ersten Besichtigung bis zur laufenden Wartung einen Partner hat.","ab.s.e":"Yachtverkauf","ab.s.p":"Befasst sich ausschließlich mit dem Yachtverkauf: als Händler für neue und als Makler für gebrauchte Yachten. Jede Yacht in unserem Angebot präsentieren wir mit vollständiger Spezifikation, Fotos und Broschüre und begleiten Käufer und Verkäufer vom ersten Angebot bis zur Übergabe.","ab.v.e":"Service und Wartung","ab.v.p":"Laufende Betreuung, Winterlager, Reparaturen und Refit der Yachten unserer Kunden das ganze Jahr über, entlang der gesamten Adriaküste. Autorisierter Vertreter für das System WATCHIT Eye in Kroatien und Montenegro sowie für Produkte von Greencorp Marine an der nördlichen Adria.","ab.v.l1":"Servicearbeiten","ab.v.l2":"Produkte und Systeme","ab.cap":"Wartung läuft · T Nautica Service","ab.f.e":"So finden Sie uns","ab.f.h":"Büro und Werkstatt in der Marina Nautica Novigrad","ab.f.p":"Sie sind in unserem Büro in der Marina willkommen. Yachtbesichtigungen und Servicetermine vereinbaren wir im Voraus, damit wir Zeit für Sie haben.","ab.f.c":"Anfrage senden",
 "a.h":"Eine Marke für Verkauf und Betreuung Ihrer Yacht",
 "a.p1":"T Nautica ist die gemeinsame Marke zweier spezialisierter Unternehmen.",
 "a.p2":"Die T. Nautica d.o.o. befasst sich ausschließlich mit dem Yachtverkauf, als Händler für neue und Makler für gebrauchte Yachten. Die T. Nautica Service d.o.o. ist für Service und Wartung der Yachten unserer Kunden zuständig.",
@@ -757,7 +757,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const els=$$("[data-i18n]"), HR=new Map(els.map(e=>[e,e.innerHTML]));
 /* Every page has its own address: /  /yachts/  /yachts/<id>/  /service/  /products/  /impressum/  /terms/  /privacy/,
    and the same under /hr/ and /de/. The address decides the language and the view; build.py writes one HTML file per address. */
-const PATHS={ponuda:"yachts/",servis:"service/",proizvodi:"products/",impressum:"impressum/",uvjeti:"terms/",privatnost:"privacy/"};
+const PATHS={ponuda:"yachts/",servis:"service/",proizvodi:"products/",about:"about/",impressum:"impressum/",uvjeti:"terms/",privatnost:"privacy/"};
 const LEG=["impressum","uvjeti","privatnost"], SECT=["top","prodaja","o-nama","kontakt"];
 const seg=location.pathname.replace(/index\.html$/,"").split("/").filter(Boolean);
 let lang="en", filter="all";
@@ -845,7 +845,7 @@ function renderDetail(y){
 }
 
 function show(){
-  const y=YACHTS.find(v=>v.id===VIEW), on={home:VIEW==="home",list:VIEW==="ponuda",detail:!!y,legal:LEG.includes(VIEW),svc:VIEW==="servis",prod:VIEW==="proizvodi"};
+  const y=YACHTS.find(v=>v.id===VIEW), on={home:VIEW==="home",list:VIEW==="ponuda",detail:!!y,legal:LEG.includes(VIEW),svc:VIEW==="servis",prod:VIEW==="proizvodi",about:VIEW==="about"};
   for(const k in on){const m=$("#"+k);if(m)m.hidden=!on[k]}
   if(y&&$("#detail"))renderDetail(y);
   if(on.legal&&$("#legal-body")){$("#legal-body").innerHTML=`<a class="back" href="#top">&larr; ${W[lang].backHome}</a>`+LEGAL[VIEW][lang](LBL[lang]);fixLinks($("#legal"))}
@@ -872,7 +872,7 @@ const heroImg=VIEW==="home"?$(".hero>img.bg"):null;let tick=false;
 addEventListener("scroll",()=>{bar();if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,d=document.documentElement;
   if(motionOK&&heroImg&&y<$("#top").offsetHeight)heroImg.style.transform="translate3d(0,"+(y*.28).toFixed(1)+"px,0)";
   $("#prog").style.width=(100*y/Math.max(1,d.scrollHeight-innerHeight)).toFixed(2)+"%"})},{passive:true});
-watch(document,".split article,.offer .head,.portals,.sales .top>div:first-child,.kinds article,.steps,.service .head,.svc article,.service .end,.about .l,.about .r>p,.contact .info>*,.contact form,footer .cols>div,.reps .wrap>*,.products .head,.brand .band,.b-two>*,.products .steps,.gc-intro,.gc article,.gc-end");
+watch(document,".split article,.offer .head,.portals,.sales .top>div:first-child,.kinds article,.steps,.service .head,.svc article,.service .end,.about .l,.about .r>p,.contact .info>*,.contact form,footer .cols>div,.reps .wrap>*,.products .head,.brand .band,.b-two>*,.products .steps,.aboutpg .head,.aboutpg .co article,.aboutpg .shot,.aboutpg .find>*,.gc-intro,.gc article,.gc-end");
 /* cookie notice: shown until acknowledged */
 (()=>{const c=$("#cookie");let ok=BUILD;try{ok=ok||localStorage.getItem("tn-cookie-ok")==="1"}catch(e){}c.hidden=ok;
   $("#ck-ok").addEventListener("click",()=>{try{localStorage.setItem("tn-cookie-ok","1")}catch(e){}c.hidden=true})})();

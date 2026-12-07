@@ -8,7 +8,7 @@ Static website for **t-nautica.com**: yacht sales (T. Nautica d.o.o.) and yacht 
 - `assets/` holds photos, logos and brochure PDFs.
 - `build.py` writes the published pages from the source. **Run `python3 build.py` after every change**, then commit everything.
 
-Everything else in the repository root is written by the build and must not be edited by hand: `index.html`, `yachts/`, `service/`, `products/`, `impressum/`, `terms/`, `privacy/`, the same again under `hr/` and `de/`, `assets/app.<hash>.js`, `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html`.
+Everything else in the repository root is written by the build and must not be edited by hand: `index.html`, `yachts/`, `service/`, `products/`, `about/`, `impressum/`, `terms/`, `privacy/`, the same again under `hr/` and `de/`, `assets/app.<hash>.js`, `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html`.
 
 ## Addresses
 
@@ -21,6 +21,7 @@ Every view has its own address in each language, so search engines can list each
 | One yacht | `/yachts/<id>/` | `/hr/yachts/<id>/` | `/de/yachts/<id>/` |
 | Service | `/service/` | `/hr/service/` | `/de/service/` |
 | Products | `/products/` (`#watchit`, `#greencorp`) | `/hr/products/` | `/de/products/` |
+| About us | `/about/` | `/hr/about/` | `/de/about/` |
 | Legal | `/impressum/`, `/terms/`, `/privacy/` | under `/hr/` | under `/de/` |
 
 Each page is saved fully drawn, with its own title, description, canonical address, language alternates (hreflang), share image and schema.org data. Titles and descriptions for the fixed pages are in `META` at the top of `build.py`; yacht pages take theirs from the listing data. Links in the source are written as `#name` (`#ponuda`, `#servis`, `#kontakt`, a yacht id) and turned into real addresses by the page script.

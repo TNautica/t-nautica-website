@@ -25,9 +25,9 @@ SRC = os.path.join(ROOT, "src", "index.html")
 SITE = "https://www.t-nautica.com"
 LANGS = ["en", "hr", "de"]
 LOCALE = {"en": "en_GB", "hr": "hr_HR", "de": "de_DE"}
-PATHS = {"home": "", "ponuda": "yachts/", "servis": "service/", "proizvodi": "products/",
+PATHS = {"home": "", "ponuda": "yachts/", "servis": "service/", "proizvodi": "products/", "about": "about/",
          "impressum": "impressum/", "uvjeti": "terms/", "privatnost": "privacy/"}
-GENERATED_DIRS = ["yachts", "service", "products", "impressum", "terms", "privacy", "hr", "de"]
+GENERATED_DIRS = ["yachts", "service", "products", "about", "impressum", "terms", "privacy", "hr", "de"]
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
 PORT = 8791
 
@@ -61,6 +61,13 @@ META = {
          "T. Nautica Service d.o.o. ovlašteni je zastupnik za sustav za sprječavanje sudara WATCHIT Eye u Hrvatskoj i Crnoj Gori te za proizvode Greencorp Marine PropOne, JustTeak i Crystilium na sjevernom Jadranu."),
   "de": ("WATCHIT Eye und Greencorp Marine (PropOne, JustTeak, Crystilium) in Kroatien | T Nautica Service",
          "Die T. Nautica Service d.o.o. ist autorisierter Vertreter für das Kollisionswarnsystem WATCHIT Eye in Kroatien und Montenegro sowie für die Greencorp-Marine-Produkte PropOne, JustTeak und Crystilium an der nördlichen Adria.")},
+ "about": {
+  "en": ("About T Nautica | Yacht Sales and Yacht Service, Marina Nautica Novigrad",
+         "T Nautica is the shared brand of T. Nautica d.o.o. (yacht sales) and T. Nautica Service d.o.o. (yacht service and maintenance). Office and workshop in Marina Nautica Novigrad, Istria, with directions for Google Maps and Apple Maps."),
+  "hr": ("O nama | T Nautica: prodaja i servis jahti, Marina Nautica Novigrad",
+         "T Nautica je zajednički brand tvrtki T. Nautica d.o.o. (prodaja jahti) i T. Nautica Service d.o.o. (servis i održavanje jahti). Ured i radionica u Marini Nautica Novigrad u Istri, s poveznicama za Google karte i Apple karte."),
+  "de": ("Über uns | T Nautica: Yachtverkauf und Yachtservice, Marina Nautica Novigrad",
+         "T Nautica ist die gemeinsame Marke der T. Nautica d.o.o. (Yachtverkauf) und der T. Nautica Service d.o.o. (Yachtservice und Wartung). Büro und Werkstatt in der Marina Nautica Novigrad in Istrien, mit Links zu Google Maps und Apple Karten.")},
  "impressum": {"en": ("Impressum | T Nautica", "Company details of T. Nautica d.o.o. (yacht sales) and T. Nautica Service d.o.o. (yacht service), both operating under the T Nautica brand."),
                "hr": ("Impressum | T Nautica", "Podaci o tvrtkama T. Nautica d.o.o. (prodaja jahti) i T. Nautica Service d.o.o. (servis jahti), koje posluju pod brandom T Nautica."),
                "de": ("Impressum | T Nautica", "Angaben zu den Unternehmen T. Nautica d.o.o. (Yachtverkauf) und T. Nautica Service d.o.o. (Yachtservice), beide unter der Marke T Nautica.")},
@@ -74,7 +81,8 @@ META = {
 YACHT_TITLE = {"en": "{n} ({y}) for Sale | {p} | T Nautica", "hr": "{n} ({y}) na prodaju | {p} | T Nautica", "de": "{n} ({y}) kaufen | {p} | T Nautica"}
 YACHT_TITLE_SOLD = {"en": "{n} ({y}) | Sold | T Nautica", "hr": "{n} ({y}) | Prodano | T Nautica", "de": "{n} ({y}) | Verkauft | T Nautica"}
 CRUMB = {"home": {"en": "Home", "hr": "Početna", "de": "Startseite"}, "ponuda": {"en": "Yachts for sale", "hr": "Ponuda jahti", "de": "Yachtangebot"},
-         "servis": {"en": "Service", "hr": "Servis", "de": "Service"}, "proizvodi": {"en": "Products", "hr": "Proizvodi", "de": "Produkte"}}
+         "servis": {"en": "Service", "hr": "Servis", "de": "Service"}, "proizvodi": {"en": "Products", "hr": "Proizvodi", "de": "Produkte"},
+         "about": {"en": "About us", "hr": "O nama", "de": "Über uns"}}
 SEAT = {"@type": "PostalAddress", "streetAddress": "Špinel 17G", "postalCode": "52470", "addressLocality": "Umag", "addressCountry": "HR"}
 
 
@@ -86,7 +94,7 @@ def organisation(c):
      "email": c["office_mail"], "telephone": c["office_tel"],
      "address": {"@type": "PostalAddress", "streetAddress": "Marina Nautica Novigrad, Sv. Antona 15", "postalCode": "52466",
                  "addressLocality": "Novigrad", "addressRegion": "Istria", "addressCountry": "HR"},
-     "sameAs": c["profiles"],
+     "sameAs": c["profiles"], "hasMap": c["map"],
      "department": [
       {"@type": "Organization", "@id": SITE + "/#sales", "name": "T. Nautica d.o.o.", "legalName": "T. Nautica d.o.o.",
        "description": "Yacht sales: dealership and brokerage", "vatID": "HR67110434673", "taxID": "67110434673",
@@ -100,7 +108,7 @@ def organisation(c):
 CONTACTS = """() => {
   const uniq = a => [...new Set(a)], hrefs = p => uniq([...document.querySelectorAll('a[href^="' + p + '"]')].map(a => a.getAttribute('href').slice(p.length).split('?')[0]));
   const mails = hrefs('mailto:'), tels = hrefs('tel:'), ext = uniq([...document.querySelectorAll('a[href^="http"]')].map(a => a.href));
-  return {mails, tels, profiles: ext.filter(u => /instagram\\.com|boat24\\.com\\/.+dealers|theyachtmarket\\.com\\/.+brokers/.test(u))};
+  return {mails, tels, map: ext.find(u => u.includes('google.com/maps')), profiles: ext.filter(u => /instagram\\.com|boat24\\.com\\/.+dealers|theyachtmarket\\.com\\/.+brokers/.test(u))};
 }"""
 
 
@@ -199,6 +207,8 @@ def head_for(view, lang, yachts, facts, js_name):
         if view == "ponuda":
             graph.append({"@type": "ItemList", "name": CRUMB["ponuda"][lang], "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": f'{v["maker"]} {v["name"]} ({year(v)})', "url": SITE + path(v["id"], lang)} for i, v in enumerate(yachts)]})
+        if view == "about":
+            graph.append({"@type": "AboutPage", "@id": canon, "url": canon, "name": title.split(" | ")[0], "about": {"@id": SITE + "/#org"}})
         if view == "servis":
             graph.append({"@type": "Service", "@id": canon + "#service", "name": title.split(" | ")[0], "serviceType": facts["service_list"][lang],
                           "provider": {"@id": SITE + "/#service"}, "areaServed": ["Istria", "Kvarner", "Adriatic coast of Croatia"], "url": canon, "description": desc})
@@ -261,7 +271,7 @@ def main():
         got = page.evaluate(CONTACTS)
         pick = lambda items, part: next(i for i in items if part in i)
         c = {"office_mail": pick(got["mails"], "info"), "sales_mail": pick(got["mails"], "office"),
-             "office_tel": pick(got["tels"], "99524"), "sales_tel": pick(got["tels"], "98188"), "profiles": got["profiles"]}
+             "office_tel": pick(got["tels"], "99524"), "sales_tel": pick(got["tels"], "98188"), "profiles": got["profiles"], "map": got["map"]}
         assert len(c["profiles"]) >= 3, c["profiles"]
         facts = {"services": {}, "service_list": {}, "org": organisation(c)}
         for l in LANGS:
