@@ -433,6 +433,8 @@ const T={hr:{
 "c.e":"Kontakt",
 "c.h":"Javite nam se",
 "c.where":"Ured i radionica",
+"c.payh":"Sigurnost plaćanja.",
+"c.pay":"T. Nautica nikada ne šalje nove ili izmijenjene podatke o bankovnom računu samo e-mailom. Prije svake uplate potvrdite podatke o računu s nama telefonom.",
 "g.1t":"Foul-release premaz za propelere i podvodnu opremu",
 "g.1a":"Bez biocida: obraštaj se teško prihvaća na glatku površinu",
 "g.1b":"Sustav u dva sloja: primer i prozirni završni sloj",
@@ -600,6 +602,8 @@ const T={hr:{
 "c.e":"Kontakt",
 "c.h":"Schreiben Sie uns",
 "c.where":"Büro und Werkstatt",
+"c.payh":"Zahlungssicherheit.",
+"c.pay":"T. Nautica teilt neue oder geänderte Bankverbindungen niemals nur per E-Mail mit. Bitte bestätigen Sie die Kontodaten vor jeder Zahlung telefonisch bei uns.",
 "g.1t":"Foul-Release-Beschichtung für Propeller und Unterwasseranbauteile",
 "g.1a":"Biozidfrei: Bewuchs haftet auf der glatten Oberfläche nur schwer",
 "g.1b":"Zweischichtsystem: Primer und klare Deckschicht",
@@ -690,15 +694,15 @@ const T={hr:{
 const W={
  hr:{back:"Ponuda jahti",askT:"Tražite određeni model?",askP:"Recite nam koju jahtu tražite i pripremit ćemo prijedloge prema vašim željama i budžetu.",askB:"Pošaljite upit",empty:"Oglasi rabljenih jahti uskoro će biti objavljeni ovdje. Za aktualnu ponudu javite nam se.",
      tagNew:"Nova jahta · lager",tagUsed:"Rabljena jahta",reserved:"Rezervirano",sold:"Prodano",view:"Pogledajte jahtu",fee:"Posrednička provizija nije uključena u prodajnu cijenu.",theYacht:"Jahta",glance:"Ukratko",layout:"Raspored",layoutH:"Nacrti i raspored",spec:"Specifikacija",specH:"Tehnički podaci",eq:"Oprema ove jahte",eqH:"Oprema i značajke",
-     price:"Cijena",offer:"Zatražite ponudu i razgled",bro:"Brošura (PDF)",also:"Ovaj oglas možete pronaći i na:",subj:"Upit",fb:{maker:"Brodogradilište",allM:"Sva brodogradilišta",len:"Duljina",price:"Cijena",year:"Godina",any:"Sve",sort:"Poredaj",upTo:"do",over:"više od",yr:y=>"od "+y+".",prices:["do 500.000 €","500.000 € – 1 mil. €","1 – 3 mil. €","više od 3 mil. €"],reset:"Poništi filtere",count:(n,t)=>"Prikazano "+n+" / "+t,sorts:["Preporučeno","Cijena: od najniže","Cijena: od najviše","Duljina: od najveće","Godina: od najnovije"],none:"Nijedna jahta ne odgovara odabranim filterima."},base:"Bazna cijena",prev:"Prethodna fotografija",next:"Sljedeća fotografija",close:"Zatvori",full:"Prikaži fotografije na cijelom zaslonu",copied:"Kopirano",fill:"Molimo upišite ime, e-mail i poruku.",
+     price:"Cijena",offer:"Zatražite ponudu i razgled",bro:"Brošura (PDF)",also:"Ovaj oglas možete pronaći i na:",subj:"Upit",wait:"Poslali ste više upita zaredom. Pričekajte nekoliko minuta ili nas nazovite.",fb:{maker:"Brodogradilište",allM:"Sva brodogradilišta",len:"Duljina",price:"Cijena",year:"Godina",any:"Sve",sort:"Poredaj",upTo:"do",over:"više od",yr:y=>"od "+y+".",prices:["do 500.000 €","500.000 € – 1 mil. €","1 – 3 mil. €","više od 3 mil. €"],reset:"Poništi filtere",count:(n,t)=>"Prikazano "+n+" / "+t,sorts:["Preporučeno","Cijena: od najniže","Cijena: od najviše","Duljina: od najveće","Godina: od najnovije"],none:"Nijedna jahta ne odgovara odabranim filterima."},base:"Bazna cijena",prev:"Prethodna fotografija",next:"Sljedeća fotografija",close:"Zatvori",full:"Prikaži fotografije na cijelom zaslonu",copied:"Kopirano",fill:"Molimo upišite ime, e-mail i poruku.",
      mName:"Ime",mTel:"Telefon",mRe:"Upit se odnosi na",sending:"Šaljem…",sent:"Hvala. Vaš upit je poslan, javit ćemo vam se u najkraćem roku.",fail:"Upit nije moguće poslati. Molimo pošaljite ga e-poštom na adresu ispod ili pokušajte ponovno.",backHome:"Natrag na početnu"},
  en:{back:"Yachts for sale",askT:"Looking for a particular model?",askP:"Tell us which yacht you are looking for and we will prepare suggestions to match your wishes and budget.",askB:"Send an enquiry",empty:"Pre-owned listings will be published here shortly. Contact us for the current offer.",
      tagNew:"New yacht · stock",tagUsed:"Pre-owned yacht",reserved:"Reserved",sold:"Sold",view:"View the yacht",fee:"Broker fee is not included in the selling price.",theYacht:"The yacht",glance:"At a glance",layout:"Layout",layoutH:"Drawings and layout",spec:"Specification",specH:"Technical data",eq:"Equipment of this yacht",eqH:"Equipment and features",
-     price:"Price",offer:"Request an offer and viewing",bro:"Brochure (PDF)",also:"This listing also appears on:",subj:"Enquiry",fb:{maker:"Builder",allM:"All builders",len:"Length",price:"Price",year:"Year",any:"Any",sort:"Sort by",upTo:"up to",over:"over",yr:y=>y+" or newer",prices:["up to € 500,000","€ 500,000 – 1 million","€ 1 – 3 million","over € 3 million"],reset:"Reset filters",count:(n,t)=>"Showing "+n+" of "+t,sorts:["Recommended","Price: low to high","Price: high to low","Length: longest first","Year: newest first"],none:"No yacht matches the selected filters."},base:"Base price under Croatian price-display rules",prev:"Previous photo",next:"Next photo",close:"Close",full:"View photos full screen",copied:"Copied",fill:"Please enter your name, e-mail and message.",
+     price:"Price",offer:"Request an offer and viewing",bro:"Brochure (PDF)",also:"This listing also appears on:",subj:"Enquiry",wait:"You have sent several enquiries in a row. Please wait a few minutes or call us.",fb:{maker:"Builder",allM:"All builders",len:"Length",price:"Price",year:"Year",any:"Any",sort:"Sort by",upTo:"up to",over:"over",yr:y=>y+" or newer",prices:["up to € 500,000","€ 500,000 – 1 million","€ 1 – 3 million","over € 3 million"],reset:"Reset filters",count:(n,t)=>"Showing "+n+" of "+t,sorts:["Recommended","Price: low to high","Price: high to low","Length: longest first","Year: newest first"],none:"No yacht matches the selected filters."},base:"Base price under Croatian price-display rules",prev:"Previous photo",next:"Next photo",close:"Close",full:"View photos full screen",copied:"Copied",fill:"Please enter your name, e-mail and message.",
      mName:"Name",mTel:"Phone",mRe:"Enquiry about",sending:"Sending…",sent:"Thank you. Your enquiry has been sent and we will reply as soon as possible.",fail:"The enquiry could not be sent. Please e-mail it to the address below or try again.",backHome:"Back to home"},
  de:{back:"Yachtangebot",askT:"Suchen Sie ein bestimmtes Modell?",askP:"Sagen Sie uns, welche Yacht Sie suchen, und wir bereiten Vorschläge nach Ihren Wünschen und Ihrem Budget vor.",askB:"Anfrage senden",empty:"Inserate für Gebrauchtyachten werden hier in Kürze veröffentlicht. Für das aktuelle Angebot kontaktieren Sie uns.",
      tagNew:"Neue Yacht · Lager",tagUsed:"Gebrauchtyacht",reserved:"Reserviert",sold:"Verkauft",view:"Yacht ansehen",fee:"Die Maklerprovision ist im Verkaufspreis nicht enthalten.",theYacht:"Die Yacht",glance:"Auf einen Blick",layout:"Layout",layoutH:"Zeichnungen und Aufteilung",spec:"Spezifikation",specH:"Technische Daten",eq:"Ausstattung dieser Yacht",eqH:"Ausstattung und Merkmale",
-     price:"Preis",offer:"Angebot und Besichtigung anfragen",bro:"Broschüre (PDF)",also:"Dieses Inserat finden Sie auch auf:",subj:"Anfrage",fb:{maker:"Werft",allM:"Alle Werften",len:"Länge",price:"Preis",year:"Baujahr",any:"Alle",sort:"Sortieren",upTo:"bis",over:"über",yr:y=>"ab "+y,prices:["bis 500.000 €","500.000 € – 1 Mio. €","1 – 3 Mio. €","über 3 Mio. €"],reset:"Filter zurücksetzen",count:(n,t)=>n+" von "+t+" Yachten",sorts:["Empfohlen","Preis: aufsteigend","Preis: absteigend","Länge: absteigend","Baujahr: neueste zuerst"],none:"Keine Yacht entspricht den gewählten Filtern."},base:"Basispreis nach kroatischer Preisangabenvorschrift",prev:"Vorheriges Foto",next:"Nächstes Foto",close:"Schließen",full:"Fotos im Vollbild ansehen",copied:"Kopiert",fill:"Bitte Name, E-Mail und Nachricht eingeben.",
+     price:"Preis",offer:"Angebot und Besichtigung anfragen",bro:"Broschüre (PDF)",also:"Dieses Inserat finden Sie auch auf:",subj:"Anfrage",wait:"Sie haben mehrere Anfragen hintereinander gesendet. Bitte warten Sie einige Minuten oder rufen Sie uns an.",fb:{maker:"Werft",allM:"Alle Werften",len:"Länge",price:"Preis",year:"Baujahr",any:"Alle",sort:"Sortieren",upTo:"bis",over:"über",yr:y=>"ab "+y,prices:["bis 500.000 €","500.000 € – 1 Mio. €","1 – 3 Mio. €","über 3 Mio. €"],reset:"Filter zurücksetzen",count:(n,t)=>n+" von "+t+" Yachten",sorts:["Empfohlen","Preis: aufsteigend","Preis: absteigend","Länge: absteigend","Baujahr: neueste zuerst"],none:"Keine Yacht entspricht den gewählten Filtern."},base:"Basispreis nach kroatischer Preisangabenvorschrift",prev:"Vorheriges Foto",next:"Nächstes Foto",close:"Schließen",full:"Fotos im Vollbild ansehen",copied:"Kopiert",fill:"Bitte Name, E-Mail und Nachricht eingeben.",
      mName:"Name",mTel:"Telefon",mRe:"Anfrage zu",sending:"Wird gesendet…",sent:"Vielen Dank. Ihre Anfrage wurde gesendet, wir melden uns so bald wie möglich.",fail:"Die Anfrage konnte nicht gesendet werden. Bitte senden Sie sie per E-Mail an die Adresse unten oder versuchen Sie es erneut.",backHome:"Zurück zur Startseite"}};
 
 /* ============================ LEGAL TEXTS ============================ */
@@ -737,21 +741,24 @@ uvjeti:{
  <h2>3. Ugovorne strane</h2><p>Prodaju jahti i posredovanje obavlja T. Nautica d.o.o. Servis i održavanje obavlja T. Nautica Service d.o.o. Za svaki posao mjerodavni su pojedinačna ponuda i ugovor s društvom koje uslugu pruža.</p>
  <h2>4. Autorska prava</h2><p>Logo, tekstovi i brošure vlasništvo su društva T. Nautica d.o.o. Fotografije i nacrti proizvođača vlasništvo su njihovih nositelja prava. Sadržaj nije dopušteno preuzimati u komercijalne svrhe bez pisane suglasnosti.</p>
  <h2>5. Vanjske poveznice</h2><p>Stranica sadrži poveznice na stranice trećih strana. Za njihov sadržaj ne odgovaramo.</p>
- <h2>6. Mjerodavno pravo</h2><p>Na korištenje ove stranice primjenjuje se pravo Republike Hrvatske.</p>`,
+ <h2>6. Mjerodavno pravo</h2><p>Na korištenje ove stranice primjenjuje se pravo Republike Hrvatske.</p>
+ <h2>7. Sigurnost plaćanja</h2><p>T. Nautica d.o.o. i T. Nautica Service d.o.o. nikada ne šalju nove ili izmijenjene podatke o bankovnom računu samo e-mailom. Prije svake uplate potvrdite podatke o računu telefonom, na brojeve navedene na ovoj stranici. Ako primite poruku s izmijenjenim podacima za uplatu, ne plaćajte i odmah nas nazovite.</p>`,
  en:()=>`<h1>Terms of use</h1>
  <h2>1. Content</h2><p>This website provides information about the yachts on offer and the service work available under the T Nautica brand. We aim to keep the information accurate and current but do not guarantee that it is complete.</p>
  <h2>2. Yacht listings</h2><p>Yacht details are given in good faith, based on information from owners or shipyards, without guarantee, and do not constitute a binding offer. Listings are subject to prior sale and to changes in price, equipment and availability. Photographs and drawings may show the model and differ in detail from the yacht offered.</p><p>Prices apply as stated in each listing. Each listing states whether VAT, transport, pre-delivery preparation and broker fee are included.</p>
  <h2>3. Contracting parties</h2><p>Yacht sales and brokerage are carried out by T. Nautica d.o.o. Service and maintenance are carried out by T. Nautica Service d.o.o. Each transaction is governed by the individual offer and contract with the company providing the service.</p>
  <h2>4. Copyright</h2><p>The logo, texts and brochures belong to T. Nautica d.o.o. Manufacturers' photographs and drawings belong to their respective rights holders. Content may not be reused commercially without written consent.</p>
  <h2>5. External links</h2><p>This website links to third-party websites. We are not responsible for their content.</p>
- <h2>6. Governing law</h2><p>Use of this website is governed by the law of the Republic of Croatia.</p>`,
+ <h2>6. Governing law</h2><p>Use of this website is governed by the law of the Republic of Croatia.</p>
+ <h2>7. Payment security</h2><p>T. Nautica d.o.o. and T. Nautica Service d.o.o. never send new or changed bank details by e-mail alone. Before any payment, please confirm the account details by phone, using the numbers shown on this website. If you receive a message with changed payment details, do not pay and call us at once.</p>`,
  de:()=>`<h1>Nutzungsbedingungen</h1>
  <h2>1. Inhalte</h2><p>Diese Website informiert über das Yachtangebot und die Serviceleistungen unter der Marke T Nautica. Wir bemühen uns um richtige und aktuelle Angaben, übernehmen jedoch keine Gewähr für deren Vollständigkeit.</p>
  <h2>2. Yachtinserate</h2><p>Angaben zu Yachten erfolgen nach bestem Wissen auf Grundlage der Informationen von Eignern oder Werften, ohne Gewähr, und stellen kein verbindliches Angebot dar. Zwischenverkauf sowie Änderungen von Preis, Ausstattung und Verfügbarkeit bleiben vorbehalten. Fotos und Zeichnungen können das Modell zeigen und im Detail von der angebotenen Yacht abweichen.</p><p>Es gelten die im jeweiligen Inserat genannten Preise. Im Inserat ist angegeben, ob Mehrwertsteuer, Transport, Auslieferungsvorbereitung und Maklerprovision enthalten sind.</p>
  <h2>3. Vertragspartner</h2><p>Yachtverkauf und Vermittlung erfolgen durch die T. Nautica d.o.o. Service und Wartung erfolgen durch die T. Nautica Service d.o.o. Maßgeblich sind jeweils das einzelne Angebot und der Vertrag mit der leistenden Gesellschaft.</p>
  <h2>4. Urheberrecht</h2><p>Logo, Texte und Broschüren sind Eigentum der T. Nautica d.o.o. Fotos und Zeichnungen der Hersteller gehören den jeweiligen Rechteinhabern. Eine gewerbliche Weiterverwendung ist ohne schriftliche Zustimmung nicht gestattet.</p>
  <h2>5. Externe Links</h2><p>Diese Website enthält Links zu Websites Dritter. Für deren Inhalte übernehmen wir keine Verantwortung.</p>
- <h2>6. Anwendbares Recht</h2><p>Für die Nutzung dieser Website gilt das Recht der Republik Kroatien.</p>`},
+ <h2>6. Anwendbares Recht</h2><p>Für die Nutzung dieser Website gilt das Recht der Republik Kroatien.</p>
+ <h2>7. Zahlungssicherheit</h2><p>T. Nautica d.o.o. und T. Nautica Service d.o.o. teilen neue oder geänderte Bankverbindungen niemals nur per E-Mail mit. Bitte bestätigen Sie die Kontodaten vor jeder Zahlung telefonisch unter den auf dieser Website genannten Nummern. Wenn Sie eine Nachricht mit geänderten Zahlungsdaten erhalten, zahlen Sie nicht und rufen Sie uns sofort an.</p>`},
 privatnost:{
  hr:()=>`<h1>Privatnost</h1>
  <h2>Voditelj obrade</h2><p>Za upite o prodaji jahti voditelj obrade je T. Nautica d.o.o., a za upite o servisu i održavanju T. Nautica Service d.o.o. Podaci o društvima navedeni su u <a href="#impressum">impressumu</a>.</p>
@@ -966,8 +973,11 @@ watch(document,".split article,.offer .head,.portals,.sales .top>div:first-child
    "Sent" is shown only after the form service confirms it. */
 const FORM_KEY="8f7405fd-76c3-4ade-8c9f-01645a6042b0", FORM_URL="https://api.web3forms.com/submit", FORM_TO="info@t-nautica.com";
 $$(".m-direct").forEach(e=>e.hidden=!FORM_KEY);$$(".m-mail").forEach(e=>e.hidden=!!FORM_KEY);
+/* Abuse limits of the contact form. They stop careless robots and floods from one browser; the form service filters the rest.
+   T0: a form sent within three seconds of loading was not typed by a person. SENT: at most three enquiries in ten minutes. */
+const T0=Date.now(), SENT=()=>{try{return JSON.parse(localStorage.getItem("tn-sent")||"[]").filter(t=>Date.now()-t<6e5)}catch(e){return []}};
 $("#form")?.addEventListener("submit",async e=>{
-  e.preventDefault();const f=e.target, w=W[lang], v=id=>$("#"+id).value.trim(), name=v("f-name"), mail=v("f-mail"), msg=v("f-msg"), tel=v("f-tel"), box=$("#mailbox"), st=$("#f-status"), topic=$("#f-topic").selectedOptions[0].textContent;
+  e.preventDefault();const f=e.target, w=W[lang], v=id=>$("#"+id).value.trim().slice(0,4000), name=v("f-name"), mail=v("f-mail"), msg=v("f-msg"), tel=v("f-tel"), box=$("#mailbox"), st=$("#f-status"), topic=$("#f-topic").selectedOptions[0].textContent;
   st.hidden=true;st.className="full";box.hidden=true;
   if(!name||!mail||!msg){st.textContent=w.fill;st.classList.add("err");st.hidden=false;return}
   const subject=w.subj+" · "+topic+" · "+name;
@@ -975,14 +985,16 @@ $("#form")?.addEventListener("submit",async e=>{
   const mailto=()=>{const href="mailto:"+FORM_TO+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
     $("#mb-to").textContent=FORM_TO;$("#mb-to").href=href;$("#mb-text").textContent=subject+"\n\n"+body;$("#mb-copy").hidden=false;box.hidden=false;return href};
   if(!FORM_KEY){const href=mailto();try{location.href=href}catch(err){}return}
+  if($("#f-bot").checked||Date.now()-T0<3000){st.textContent=w.sent;st.hidden=false;f.reset();return}
+  const sent=SENT();if(sent.length>=3){st.textContent=w.wait;st.classList.add("err");st.hidden=false;return}
+  if((msg.match(/https?:\/\/|www\./gi)||[]).length>3){st.textContent=w.fail;st.classList.add("err");st.hidden=false;mailto();return}
   const btn=$("#f-btn");btn.disabled=true;st.textContent=w.sending;st.hidden=false;
   try{
     const data={access_key:FORM_KEY,subject,from_name:"T Nautica website",name,email:mail,phone:tel,topic,message:msg,language:lang};
-    if($("#f-bot").checked)data.botcheck=true;
     const r=await fetch(FORM_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.success)throw new Error(j.message||r.status);
-    st.textContent=w.sent;f.reset();
+    st.textContent=w.sent;f.reset();try{localStorage.setItem("tn-sent",JSON.stringify([...sent,Date.now()]))}catch(err){}
   }catch(err){st.textContent=w.fail;st.classList.add("err");mailto()}
   btn.disabled=false;
 });

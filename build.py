@@ -16,7 +16,7 @@ without running any script. Phone numbers and e-mail addresses are read from the
 Run after every change to src/index.html or the listing data:   python3 build.py
 Needs: Python 3, the playwright package, and Chrome (path below or the CHROME environment variable).
 """
-import datetime, hashlib, html, json, os, re, shutil, sys, threading
+import datetime, hashlib, html, json, os, re, shutil, sys, threading, base64
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
@@ -231,6 +231,19 @@ def head_for(view, lang, yachts, facts, js_name):
     return title, desc, "\n".join(tags)
 
 
+def with_csp(doc):
+    """Content security policy: the page may load only its own files, run only its own scripts and send data only to the form service.
+    GitHub Pages cannot send headers, so the policy is a meta tag; inline scripts are allowed by their hash."""
+    hashes = []
+    for m in re.finditer(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>(.*?)</script>", doc, flags=re.S):
+        hashes.append("'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode() + "'")
+    csp = ("default-src 'self'; script-src 'self' " + " ".join(dict.fromkeys(hashes)) + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
+           "connect-src 'self' https://api.web3forms.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests").replace("  ", " ")
+    meta = f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="referrer" content="strict-origin-when-cross-origin">'
+    out, n = re.subn(r'<meta charset="utf-8">', lambda m: m.group(0) + "\n" + meta, doc, count=1); assert n == 1
+    return out
+
+
 def finish(page_html, title, desc, head, js_name):
     e = lambda s: html.escape(s, quote=True)
     out, n = re.subn(r"<title>.*?</title>", lambda m: f"<title>{html.escape(title)}</title>", page_html, count=1, flags=re.S); assert n == 1
@@ -238,7 +251,7 @@ def finish(page_html, title, desc, head, js_name):
     out, n = re.subn(r'\s*<meta name="robots" content="noindex">(<!--.*?-->)?', "", out, count=1, flags=re.S); assert n == 1
     assert out.count("</head>") == 1 and out.count("</body>") == 1
     out = out.replace("</head>", head + "\n</head>").replace("</body>", f'<script src="/assets/{js_name}"></script>\n</body>')
-    return out
+    return with_csp(out)
 
 
 def main():
@@ -344,7 +357,7 @@ def main():
           f"- Price lists (PDF, CSV, XML) and general terms of T. Nautica Service d.o.o.: {SITE}/price-lists/", ""]
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(L))
 
-    open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write("""<!DOCTYPE html>
+    open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(with_csp("""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | T Nautica</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/favicon.png">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0D1836;color:#fff;font:400 16px/1.6 "Helvetica Neue",Arial,sans-serif;text-align:center;padding:24px}
@@ -352,7 +365,7 @@ img{width:120px;margin-bottom:28px}h1{font:300 2.2rem/1.2 Georgia,serif;margin:0
 a{display:inline-block;margin:6px 8px;padding:13px 22px;border:1px solid #D4AF37;color:#E6CE7E;text-decoration:none;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}</style></head>
 <body><div><img src="/assets/logo-gold.png" alt="T Nautica"><h1>This page is not available</h1><p>The address may have changed. Please continue from one of these pages.</p>
 <a href="/">Home</a><a href="/yachts/">Yachts for sale</a><a href="/service/">Service</a></div></body></html>
-""")
+"""))
     print(f"{len(pages)} pages, script assets/{js_name} ({len(js)//1024} KB)")
     for v, l, t, n in pages:
         if l == "en":
