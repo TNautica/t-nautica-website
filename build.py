@@ -31,6 +31,32 @@ GENERATED_DIRS = ["yachts", "service", "products", "about", "impressum", "terms"
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
 PORT = 8791
 
+# ---------------------------------------------------------------- Google tag (Google Analytics, linked to Google Ads)
+# Written into the head of every published page, as Google asks. The first script sets Google consent mode: nothing is
+# stored on the visitor's device until they choose "Accept" in the cookie notice (the choice is kept under tn-consent and
+# the page script passes it on). The rest is Google's own snippet, unchanged. The source page carries no tag, so the build
+# and local previews of src/index.html never report visits.
+GTAG_ID = "G-Z66Q646STY"
+GOOGLE_TAG = """<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+(function(){var c="denied";try{if(localStorage.getItem("tn-consent")==="granted")c="granted"}catch(e){}
+gtag("consent","default",{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});gtag("set","ads_data_redaction",true)})()</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', '%s');
+</script>""" % (GTAG_ID, GTAG_ID)
+# Servers the Google tag talks to (Google's list for an Analytics property linked to Google Ads). Google also reports to its
+# country sites, which a security policy has to name one by one: these are the countries most visitors come from.
+GOOGLE_TLDS = ["hr", "si", "de", "at", "ch", "it", "fr", "nl", "be", "lu", "co.uk", "ie", "pl", "cz", "sk", "hu", "es", "pt",
+               "se", "dk", "no", "fi", "ro", "bg", "gr", "rs", "ba", "me"]
+GOOGLE_HOSTS = " ".join(["https://www.googletagmanager.com", "https://*.google-analytics.com", "https://*.google.com",
+                         "https://*.g.doubleclick.net", "https://pagead2.googlesyndication.com", "https://www.googleadservices.com"]
+                        + ["https://*.google." + t for t in GOOGLE_TLDS])
+
 # ---------------------------------------------------------------- titles and descriptions (written for search results)
 META = {
  "home": {
@@ -232,13 +258,15 @@ def head_for(view, lang, yachts, facts, js_name):
 
 
 def with_csp(doc):
-    """Content security policy: the page may load only its own files, run only its own scripts and send data only to the form service.
+    """Content security policy: the page may load only its own files, run only its own scripts and the Google tag, and send data
+    only to the form service and to Google's measurement servers.
     GitHub Pages cannot send headers, so the policy is a meta tag; inline scripts are allowed by their hash."""
     hashes = []
     for m in re.finditer(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>(.*?)</script>", doc, flags=re.S):
         hashes.append("'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode() + "'")
-    csp = ("default-src 'self'; script-src 'self' " + " ".join(dict.fromkeys(hashes)) + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
-           "connect-src 'self' https://api.web3forms.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests").replace("  ", " ")
+    csp = ("default-src 'self'; script-src 'self' " + " ".join(dict.fromkeys(hashes)) + " https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; "
+           "img-src 'self' data: " + GOOGLE_HOSTS + "; font-src 'self'; connect-src 'self' https://api.web3forms.com " + GOOGLE_HOSTS + "; "
+           "form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com; upgrade-insecure-requests").replace("  ", " ")
     meta = f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="referrer" content="strict-origin-when-cross-origin">'
     out, n = re.subn(r'<meta charset="utf-8">', lambda m: m.group(0) + "\n" + meta, doc, count=1); assert n == 1
     return out
@@ -250,7 +278,7 @@ def finish(page_html, title, desc, head, js_name):
     out, n = re.subn(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{e(desc)}">', out, count=1); assert n == 1
     out, n = re.subn(r'\s*<meta name="robots" content="noindex">(<!--.*?-->)?', "", out, count=1, flags=re.S); assert n == 1
     assert out.count("</head>") == 1 and out.count("</body>") == 1
-    out = out.replace("</head>", head + "\n</head>").replace("</body>", f'<script src="/assets/{js_name}"></script>\n</body>')
+    out = out.replace("</head>", head + "\n" + GOOGLE_TAG + "\n</head>").replace("</body>", f'<script src="/assets/{js_name}"></script>\n</body>')
     return with_csp(out)
 
 

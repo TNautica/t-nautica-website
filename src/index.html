@@ -876,8 +876,8 @@ footer .base nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer .svcdocs{margin
 
 <div id="cookie" role="region" aria-label="Cookies" hidden>
   <span class="eyebrow" data-i18n="ck.t">Cookies</span>
-  <p data-i18n="ck.p">This website uses only essential cookies and browser storage, needed for it to work and to remember your language. We use no tracking or advertising cookies.</p>
-  <div class="acts"><button class="btn" type="button" id="ck-ok" data-i18n="ck.ok">Accept</button><a href="#privatnost" data-i18n="ck.more">Privacy policy</a></div>
+  <p data-i18n="ck.p">We use essential browser storage to run this website and remember your language. With your consent we also use Google Analytics and Google Ads cookies to measure visits and the results of our advertising. You can change your choice at any time under “Cookie settings” at the bottom of the page.</p>
+  <div class="acts"><button class="btn ghost" type="button" id="ck-ok" data-i18n="ck.ok">Accept</button><button class="btn ghost" type="button" id="ck-no" data-i18n="ck.no">Decline</button><a href="#privatnost" data-i18n="ck.more">Privacy policy</a></div>
 </div>
 <footer>
   <div class="wrap">
@@ -905,6 +905,7 @@ footer .base nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer .svcdocs{margin
         <a href="#impressum">Impressum</a>
         <a href="#uvjeti" data-i18n="ft.terms">Terms of use</a>
         <a href="#privatnost" data-i18n="ft.priv">Privacy</a>
+        <a href="#" id="ck-open" data-i18n="ft.ck">Cookie settings</a>
       </nav>
     </div>
     <div class="base svcdocs">
@@ -1437,8 +1438,10 @@ const T={hr:{
 "ft.gt":"Opći uvjeti poslovanja",
 "v.legal":"Radovi se izvode prema Općim uvjetima poslovanja društva T. Nautica Service d.o.o.",
 "ck.t":"Kolačići",
-"ck.p":"Ova stranica koristi samo nužne kolačiće i pohranu u pregledniku, potrebne za rad stranice i pamćenje odabranog jezika. Ne koristimo kolačiće za praćenje ni oglašavanje.",
+"ck.p":"Koristimo nužnu pohranu u pregledniku za rad stranice i pamćenje odabranog jezika. Uz vaš pristanak koristimo i kolačiće Google Analyticsa i Google Adsa za mjerenje posjeta i učinka našeg oglašavanja. Odabir možete promijeniti u bilo kojem trenutku putem poveznice „Postavke kolačića” na dnu stranice.",
 "ck.ok":"Prihvaćam",
+"ck.no":"Odbijam",
+"ft.ck":"Postavke kolačića",
 "ck.more":"Pravila privatnosti"
 },de:{
 "n.offer":"Yachtangebot",
@@ -1606,8 +1609,10 @@ const T={hr:{
 "ft.gt":"Allgemeine Geschäftsbedingungen",
 "v.legal":"Die Arbeiten erfolgen nach den Allgemeinen Geschäftsbedingungen der T. Nautica Service d.o.o.",
 "ck.t":"Cookies",
-"ck.p":"Diese Website verwendet nur notwendige Cookies und Browserspeicher, die für den Betrieb und das Merken Ihrer Sprache erforderlich sind. Tracking- oder Werbe-Cookies setzen wir nicht ein.",
+"ck.p":"Wir verwenden notwendigen Browserspeicher für den Betrieb der Website und das Merken Ihrer Sprache. Mit Ihrer Einwilligung setzen wir außerdem Cookies von Google Analytics und Google Ads ein, um Besuche und den Erfolg unserer Werbung zu messen. Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ am Seitenende ändern.",
 "ck.ok":"Akzeptieren",
+"ck.no":"Ablehnen",
+"ft.ck":"Cookie-Einstellungen",
 "ck.more":"Datenschutzerklärung"
 }};
 
@@ -1684,17 +1689,17 @@ privatnost:{
  hr:()=>`<h1>Privatnost</h1>
  <h2>Voditelj obrade</h2><p>Za upite o prodaji jahti voditelj obrade je T. Nautica d.o.o., a za upite o servisu i održavanju T. Nautica Service d.o.o. Podaci o društvima navedeni su u <a href="#impressum">impressumu</a>.</p>
  <h2>Koje podatke obrađujemo</h2><p>Obrađujemo samo podatke koje nam sami pošaljete e-poštom, telefonom ili porukom: ime, kontakt podatke i sadržaj upita. Koristimo ih isključivo za odgovor na vaš upit i pripremu ponude te ih ne ustupamo trećima u marketinške svrhe. Upiti poslani putem kontakt obrasca prenose se na naš e-mail putem servisa za obrasce Web3Forms.</p>
- <h2>Kolačići</h2><p>Ova stranica ne koristi kolačiće za praćenje, oglašavanje ni analitičke alate. U vašem pregledniku pohranjuje samo odabrani jezik i potvrdu obavijesti o kolačićima.</p>
+ <h2>Kolačići, analitika i oglašavanje</h2><p>Bez vašeg pristanka ova stranica u vašem pregledniku pohranjuje samo ono što joj je nužno za rad: odabrani jezik i vaš odabir o kolačićima.</p><p>Ako u obavijesti o kolačićima odaberete „Prihvaćam”, koristimo Google Analytics i Google Ads oznaku (Google Ireland Limited) za mjerenje posjeta stranici i učinka našeg oglašavanja. Google pritom postavlja kolačiće i obrađuje podatke o korištenju stranice, primjerice pregledane stranice, podatke o uređaju i pregledniku te približnu lokaciju; ti se podaci mogu obrađivati i na poslužiteljima izvan Europske unije. Pravna osnova je vaš pristanak (čl. 6. st. 1. t. a) Opće uredbe o zaštiti podataka). Pristanak možete povući u bilo kojem trenutku putem poveznice „Postavke kolačića” na dnu svake stranice.</p><p>Ako odbijete, ne postavljaju se analitički ni oglašivački kolačići; Google oznaka tada šalje samo osnovne signale mjerenja bez kolačića.</p>
  <h2>Vaša prava</h2><p>U svakom trenutku možete zatražiti uvid, ispravak ili brisanje svojih podataka na <a href="mailto:info@t-nautica.com">info@t-nautica.com</a>. Pritužbu možete podnijeti Agenciji za zaštitu osobnih podataka (AZOP).</p>`,
  en:()=>`<h1>Privacy</h1>
  <h2>Controller</h2><p>For yacht sales enquiries the controller is T. Nautica d.o.o.; for service and maintenance enquiries it is T. Nautica Service d.o.o. Company details are given in the <a href="#impressum">impressum</a>.</p>
  <h2>What we process</h2><p>We process only the data you send us by e-mail, phone or message: your name, contact details and the content of your enquiry. We use it solely to answer your enquiry and prepare an offer, and we do not pass it to third parties for marketing. Enquiries sent through the contact form are delivered to our e-mail by the form service Web3Forms.</p>
- <h2>Cookies</h2><p>This website uses no tracking, advertising or analytics cookies. It stores only your chosen language and your acknowledgement of the cookie notice in your browser.</p>
+ <h2>Cookies, analytics and advertising</h2><p>Without your consent this website stores in your browser only what it needs to work: your chosen language and your cookie choice.</p><p>If you choose “Accept” in the cookie notice, we use Google Analytics and the Google Ads tag (Google Ireland Limited) to measure visits to this website and the results of our advertising. For this purpose Google sets cookies and processes usage data such as the pages viewed, device and browser details and approximate location; this data may also be processed on servers outside the European Union. The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time under “Cookie settings” at the bottom of every page.</p><p>If you decline, no analytics or advertising cookies are set; the Google tag then sends only basic measurement signals without cookies.</p>
  <h2>Your rights</h2><p>You may request access to, correction or deletion of your data at any time at <a href="mailto:info@t-nautica.com">info@t-nautica.com</a>. You may lodge a complaint with the Croatian Personal Data Protection Agency (AZOP).</p>`,
  de:()=>`<h1>Datenschutz</h1>
  <h2>Verantwortlicher</h2><p>Für Anfragen zum Yachtverkauf ist die T. Nautica d.o.o. verantwortlich, für Anfragen zu Service und Wartung die T. Nautica Service d.o.o. Die Angaben zu den Gesellschaften finden Sie im <a href="#impressum">Impressum</a>.</p>
  <h2>Welche Daten wir verarbeiten</h2><p>Wir verarbeiten nur die Daten, die Sie uns per E-Mail, Telefon oder Nachricht übermitteln: Name, Kontaktdaten und Inhalt der Anfrage. Wir verwenden sie ausschließlich zur Beantwortung Ihrer Anfrage und zur Angebotserstellung und geben sie nicht zu Werbezwecken an Dritte weiter. Anfragen über das Kontaktformular werden über den Formulardienst Web3Forms an unsere E-Mail übermittelt.</p>
- <h2>Cookies</h2><p>Diese Website verwendet keine Tracking-, Werbe- oder Analyse-Cookies. In Ihrem Browser werden nur die gewählte Sprache und die Bestätigung des Cookie-Hinweises gespeichert.</p>
+ <h2>Cookies, Analyse und Werbung</h2><p>Ohne Ihre Einwilligung speichert diese Website in Ihrem Browser nur, was für den Betrieb erforderlich ist: die gewählte Sprache und Ihre Cookie-Auswahl.</p><p>Wenn Sie im Cookie-Hinweis „Akzeptieren“ wählen, nutzen wir Google Analytics und das Google-Ads-Tag (Google Ireland Limited), um Besuche dieser Website und den Erfolg unserer Werbung zu messen. Google setzt dafür Cookies und verarbeitet Nutzungsdaten wie aufgerufene Seiten, Geräte- und Browserangaben sowie den ungefähren Standort; diese Daten können auch auf Servern außerhalb der Europäischen Union verarbeitet werden. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit über „Cookie-Einstellungen“ am Ende jeder Seite widerrufen.</p><p>Wenn Sie ablehnen, werden keine Analyse- oder Werbe-Cookies gesetzt; das Google-Tag sendet dann nur grundlegende Messsignale ohne Cookies.</p>
  <h2>Ihre Rechte</h2><p>Sie können jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten unter <a href="mailto:info@t-nautica.com">info@t-nautica.com</a> verlangen. Beschwerden können Sie bei der kroatischen Datenschutzbehörde (AZOP) einreichen.</p>`}};
 
 /* ============================ PAGE LOGIC ============================ */
@@ -1885,9 +1890,22 @@ addEventListener("scroll",()=>{bar();if(tick)return;tick=true;requestAnimationFr
   if(motionOK&&heroImg&&y<$("#top").offsetHeight)heroImg.style.transform="translate3d(0,"+(y*.28).toFixed(1)+"px,0)";
   $("#prog").style.width=(100*y/Math.max(1,d.scrollHeight-innerHeight)).toFixed(2)+"%"})},{passive:true});
 watch(document,".split article,.offer .head,.portals,.sales .top>div:first-child,.kinds article,.steps,.service .head,.svc article,.service .end,.about .l,.about .r>p,.contact .info>*,.contact form,footer .cols>div,.reps .wrap>*,.products .head,.brand .band,.b-two>*,.products .steps,.aboutpg .head,.aboutpg .co article,.aboutpg .shot,.aboutpg .find>*,.gc-intro,.gc article,.gc-end");
-/* cookie notice: shown until acknowledged */
-(()=>{const c=$("#cookie");let ok=BUILD;try{ok=ok||localStorage.getItem("tn-cookie-ok")==="1"}catch(e){}c.hidden=ok;
-  $("#ck-ok").addEventListener("click",()=>{try{localStorage.setItem("tn-cookie-ok","1")}catch(e){}c.hidden=true})})();
+/* Cookie choice: shown until the visitor accepts or declines, and again from "Cookie settings" in the footer.
+   The Google tag (written into every page by build.py) stores nothing until "Accept": the choice is kept under tn-consent,
+   read by the tag's own script on the next page, and passed on here straight away (Google consent mode). */
+const track=(name,p)=>{try{if(window.gtag)gtag("event",name,p||{})}catch(e){}};
+(()=>{const c=$("#cookie"), KEY="tn-consent";let v=null;try{v=localStorage.getItem(KEY);localStorage.removeItem("tn-cookie-ok")}catch(e){}
+  c.hidden=BUILD||v==="granted"||v==="denied";
+  const wipe=()=>{const h=location.hostname, doms=["",";domain="+h,";domain=."+h.replace(/^www\./,"")];
+    document.cookie.split(";").map(x=>x.split("=")[0].trim()).filter(n=>/^_(ga|gid|gcl|gac)/.test(n)).forEach(n=>doms.forEach(d=>{document.cookie=n+"=;path=/;max-age=0"+d}))};
+  const choose=s=>{try{localStorage.setItem(KEY,s)}catch(e){}c.hidden=true;
+    try{if(window.gtag)gtag("consent","update",{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s})}catch(e){}
+    if(s==="denied")wipe()};
+  $("#ck-ok").addEventListener("click",()=>choose("granted"));$("#ck-no").addEventListener("click",()=>choose("denied"));
+  $("#ck-open").addEventListener("click",e=>{e.preventDefault();c.hidden=false;$("#ck-ok").focus()})})();
+/* what counts as an enquiry for Google Analytics and Google Ads: a tap on a phone number or an e-mail address (the sent contact form is reported below) */
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="mailto:"]');
+  if(a)track("contact_click",{method:a.getAttribute("href").startsWith("tel:")?"phone":"email"})});
 
 /* Contact form. With FORM_KEY set (the Web3Forms access key issued for info@t-nautica.com) the enquiry is sent straight
    from the page to that inbox. Without a key, or if sending fails, the visitor gets a ready-made e-mail instead.
@@ -1916,6 +1934,7 @@ $("#form")?.addEventListener("submit",async e=>{
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.success)throw new Error(j.message||r.status);
     st.textContent=w.sent;f.reset();try{localStorage.setItem("tn-sent",JSON.stringify([...sent,Date.now()]))}catch(err){}
+    track("generate_lead",{lead_source:"contact_form"});
   }catch(err){st.textContent=w.fail;st.classList.add("err");mailto()}
   btn.disabled=false;
 });

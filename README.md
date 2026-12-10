@@ -35,6 +35,14 @@ Listings are objects in `const YACHTS=[...]` inside `src/index.html`; each yacht
 
 Python 3 with the `playwright` package, and Chrome (`/usr/bin/google-chrome`, or set the `CHROME` environment variable). To look at the result locally: `python3 -m http.server` in the repository root.
 
+## Google tag and cookie choice
+
+`build.py` writes the Google tag (`GTAG_ID`: Google Analytics, linked to Google Ads) into the head of every published page. The source page carries no tag, so builds and local previews of `src/index.html` report no visits.
+
+Google consent mode stays on "denied" until the visitor chooses "Accept" in the cookie notice; until then no analytics or advertising cookies are set. The choice is kept in the browser under `tn-consent` and can be changed from "Cookie settings" in the footer. The privacy page describes this in all three languages: keep it in step with any change here.
+
+The page script reports two events: `generate_lead` when the contact form has been sent, and `contact_click` for a tap on a phone number or an e-mail address. The servers the tag may reach are listed in `GOOGLE_HOSTS` in `build.py` (content security policy).
+
 ## Contact form
 
 Enquiries are sent through Web3Forms to info@t-nautica.com (`FORM_KEY` in `src/index.html`). If sending fails, the visitor gets a ready-made e-mail instead.
