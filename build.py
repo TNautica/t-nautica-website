@@ -123,6 +123,7 @@ def organisation(c):
      "email": c["office_mail"], "telephone": c["office_tel"],
      "address": {"@type": "PostalAddress", "streetAddress": "Marina Nautica Novigrad, Sv. Antona 15", "postalCode": "52466",
                  "addressLocality": "Novigrad", "addressRegion": "Istria", "addressCountry": "HR"},
+     "geo": {"@type": "GeoCoordinates", "latitude": 45.3201368, "longitude": 13.5642467},  # the pin of the Google Business Profile
      "sameAs": c["profiles"], "hasMap": c["map"],
      "department": [
       {"@type": "Organization", "@id": SITE + "/#sales", "name": "T. Nautica d.o.o.", "legalName": "T. Nautica d.o.o.",
@@ -137,7 +138,7 @@ def organisation(c):
 CONTACTS = """() => {
   const uniq = a => [...new Set(a)], hrefs = p => uniq([...document.querySelectorAll('a[href^="' + p + '"]')].map(a => a.getAttribute('href').slice(p.length).split('?')[0]));
   const mails = hrefs('mailto:'), tels = hrefs('tel:'), ext = uniq([...document.querySelectorAll('a[href^="http"]')].map(a => a.href));
-  return {mails, tels, map: ext.find(u => u.includes('google.com/maps')), profiles: ext.filter(u => /instagram\\.com|boat24\\.com\\/.+dealers|theyachtmarket\\.com\\/.+brokers/.test(u))};
+  return {mails, tels, map: ext.find(u => u.includes('google.com/maps') || u.includes('maps.app.goo.gl')), profiles: ext.filter(u => /instagram\\.com|boat24\\.com\\/.+dealers|theyachtmarket\\.com\\/.+brokers/.test(u))};
 }"""
 
 
