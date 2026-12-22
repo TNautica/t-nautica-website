@@ -995,6 +995,9 @@ const track=(name,p)=>{try{if(window.gtag)gtag("event",name,p||{})}catch(e){}};
   const key=e=>{if(e.key==="Escape")close();else if(e.key==="Tab"){const f=$$("a[href],button",b), i=f.indexOf(document.activeElement);
     if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}};
   function close(){b.hidden=true;root.classList.remove("boot-open");removeEventListener("keydown",key);try{sessionStorage.setItem("tn-boot","1")}catch(e){}}
+  /* the WhatsApp button opens a chat with a first line already written, in the visitor's language */
+  const wa=$("#boot-wa"), hi={en:"Hello, I would like to announce my visit at boot Düsseldorf 2027.",hr:"Pozdrav, želim najaviti posjet na sajmu boot Düsseldorf 2027.",de:"Guten Tag, ich möchte meinen Besuch auf der boot Düsseldorf 2027 anmelden."};
+  wa.href=wa.href.split("?")[0]+"?text="+encodeURIComponent(hi[lang]||hi.en);wa.addEventListener("click",()=>track("contact_click",{method:"whatsapp"}));
   b.addEventListener("click",e=>{if(e.target===b||e.target.closest("[data-x],#boot-go"))close()});
   b.hidden=false;root.classList.add("boot-open");addEventListener("keydown",key);card.focus({preventScroll:true})})();
 (()=>{const c=$("#cookie"), KEY="tn-consent";let v=null;try{v=localStorage.getItem(KEY);localStorage.removeItem("tn-cookie-ok")}catch(e){}
