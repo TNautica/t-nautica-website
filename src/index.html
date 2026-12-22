@@ -9,7 +9,11 @@
 <link rel="icon" href="/assets/favicon.png">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js-rv")</script>
 <script>/* Christmas hero and greeting on the home page: on until 7 January 2027 inclusive (visitor's local time), then the usual hero returns by itself. */
-document.documentElement.classList.toggle("xmas",Date.now()<new Date(2027,0,8).getTime())</script>
+(function(){var x=Date.now()<new Date(2027,0,8).getTime(),n=x?"hero-xmas":"hero";document.documentElement.classList.toggle("xmas",x);
+  /* Only the hero photo in use is fetched (the other stays hidden and unloaded), and it is asked for early on the home page. */
+  if(!/^\/((hr|de)\/)?$/.test(location.pathname))return;var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("data-hero","");
+  l.setAttribute("imagesrcset","/assets/"+n+"-1600.jpg 1600w, /assets/"+(x?"hero-xmas-2400.jpg":"hero.jpg")+" 2400w, /assets/"+(x?"hero-xmas.jpg":"hero-3200.jpg")+" 3200w");
+  l.setAttribute("imagesizes","(max-width:900px) 180vw, 100vw");document.head.appendChild(l)})()</script>
 <script>/* A refresh starts at the top of the page, not where the visitor last scrolled. Going back to a page still returns to the same place. */
 (function(){try{if((performance.getEntriesByType("navigation")[0]||{}).type!=="reload")return;
   history.scrollRestoration="manual";
@@ -160,7 +164,7 @@ section[id],div[id]{scroll-margin-top:84px}
 }
 </style>
 <header class="hero" id="top">
-  <img class="bg" src="/assets/hero.jpg" alt="Yacht at anchor in a turquoise bay, seen from the air">
+  <img class="bg" src="/assets/hero.jpg" srcset="/assets/hero-1600.jpg 1600w, /assets/hero.jpg 2400w, /assets/hero-3200.jpg 3200w" sizes="(max-width:900px) 180vw, 100vw" alt="Yacht at anchor in a turquoise bay, seen from the air" loading="lazy">
   <img class="bg xm" src="/assets/hero-xmas.jpg" srcset="/assets/hero-xmas-1600.jpg 1600w, /assets/hero-xmas-2400.jpg 2400w, /assets/hero-xmas.jpg 3200w" sizes="(max-width:900px) 180vw, 100vw" alt="Yacht at anchor in a turquoise bay with a decorated Christmas tree on the bathing platform" loading="lazy">
   <span class="xlights" aria-hidden="true"></span><img class="xb" src="/assets/xmas-bauble.png" alt="" aria-hidden="true" loading="lazy">
   <div class="logo"><img src="/assets/logo-gold.png" alt="T Nautica"></div>

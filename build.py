@@ -199,6 +199,7 @@ SNAPSHOT = """() => {
   document.querySelectorAll('main[hidden]').forEach(m => m.remove());                   // one view per page
   document.getElementById('app').remove();                                              // the script is served as a shared file
   document.documentElement.classList.remove('js-rv', 'xmas');                             // both are set again by the scripts in the head
+  document.querySelectorAll('link[data-hero]').forEach(l => l.remove());                 // the hero preload is added again by the script in the head
   return '<!DOCTYPE html>\\n' + document.documentElement.outerHTML;
 }"""
 
