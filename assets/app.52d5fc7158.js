@@ -368,6 +368,11 @@ const T={hr:{
 "r.r1":"Usluge servisa",
 "r.r2":"Upit za servis",
 "h.h1":"Prodaja i servis jahti na Jadranu",
+"x.eb":"Blagdanska čestitka",
+"x.h":"Sretan Božić i sretna Nova godina",
+"x.o1":"Merry Christmas and a Happy New Year",
+"x.o2":"Frohe Weihnachten und ein gutes neues Jahr",
+"x.t":"Hvala vam na povjerenju. Mirno more i dobar vjetar u 2027.",
 "h.sub":"Nove i rabljene jahte te cjelogodišnje održavanje, pod jednim brandom.",
 "h.cta":"Pogledajte ponudu",
 "s.se":"Prodaja",
@@ -539,6 +544,11 @@ const T={hr:{
 "r.r1":"Serviceleistungen",
 "r.r2":"Serviceanfrage",
 "h.h1":"Yachtverkauf und Service an der Adria",
+"x.eb":"Festtagsgrüße",
+"x.h":"Frohe Weihnachten und ein gutes neues Jahr",
+"x.o1":"Merry Christmas and a Happy New Year",
+"x.o2":"Sretan Božić i sretna Nova godina",
+"x.t":"Vielen Dank für Ihr Vertrauen. Ruhige See und guten Wind im Jahr 2027.",
 "h.sub":"Neue und gebrauchte Yachten sowie ganzjährige Betreuung unter einer Marke.",
 "h.cta":"Zum Yachtangebot",
 "s.se":"Verkauf",
@@ -966,7 +976,7 @@ $(".chips")?.addEventListener("click",e=>{const b=e.target.closest("button");if(
 if(VIEW==="ponuda")addEventListener("hashchange",()=>{const h=location.hash.slice(1);filter=["new","used"].includes(h)?h:"all";syncChips();renderGrid()});
 $(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.lang===lang)return;location.href=url(VIEW,b.dataset.lang)+(location.hash&&!url(VIEW).includes("#")?location.hash:"")});
 $("#burger").addEventListener("click",()=>{const o=$("#bar").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)});
-const heroImg=VIEW==="home"?$(".hero>img.bg"):null;let tick=false;
+const heroImg=VIEW==="home"?$(document.documentElement.classList.contains("xmas")?".hero>img.bg.xm":".hero>img.bg"):null;let tick=false;
 addEventListener("scroll",()=>{bar();if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,d=document.documentElement;
   if(motionOK&&heroImg&&y<$("#top").offsetHeight)heroImg.style.transform="translate3d(0,"+(y*.28).toFixed(1)+"px,0)";
   $("#prog").style.width=(100*y/Math.max(1,d.scrollHeight-innerHeight)).toFixed(2)+"%"})},{passive:true});

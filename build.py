@@ -198,7 +198,7 @@ SNAPSHOT = """() => {
   document.querySelectorAll('body style').forEach(s => document.head.appendChild(s));   // styles must survive when other views are removed
   document.querySelectorAll('main[hidden]').forEach(m => m.remove());                   // one view per page
   document.getElementById('app').remove();                                              // the script is served as a shared file
-  document.documentElement.classList.remove('js-rv');
+  document.documentElement.classList.remove('js-rv', 'xmas');                             // both are set again by the scripts in the head
   return '<!DOCTYPE html>\\n' + document.documentElement.outerHTML;
 }"""
 
