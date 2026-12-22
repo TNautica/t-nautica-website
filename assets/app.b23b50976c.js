@@ -523,6 +523,7 @@ const T={hr:{
 "ft.pl":"Cjenici",
 "ft.gt":"Opći uvjeti poslovanja",
 "v.legal":"Radovi se izvode prema Općim uvjetima poslovanja društva T. Nautica Service d.o.o.",
+"bt.eb":"23. – 31. siječnja 2027. · Düsseldorf","bt.h":"Vidimo se na sajmu boot Düsseldorf 2027","bt.p":"T. Nautica bit će prisutna na sajmu boot Düsseldorf. Pronaći ćete nas u Hali 6, na štandu Beneteau Motor Yachts. Javite nam kada dolazite i rezervirat ćemo vrijeme za vas.","bt.k1":"Hala","bt.k2":"Štand","bt.go":"Najavite posjet","bt.x":"Nastavi na stranicu",
 "ck.t":"Kolačići",
 "ck.p":"Koristimo nužnu pohranu u pregledniku za rad stranice i pamćenje odabranog jezika. Uz vaš pristanak koristimo i kolačiće Google Analyticsa i Google Adsa za mjerenje posjeta i učinka našeg oglašavanja. Odabir možete promijeniti u bilo kojem trenutku putem poveznice „Postavke kolačića” na dnu stranice.",
 "ck.ok":"Prihvaćam",
@@ -699,6 +700,7 @@ const T={hr:{
 "ft.pl":"Preislisten",
 "ft.gt":"Allgemeine Geschäftsbedingungen",
 "v.legal":"Die Arbeiten erfolgen nach den Allgemeinen Geschäftsbedingungen der T. Nautica Service d.o.o.",
+"bt.eb":"23. – 31. Januar 2027 · Düsseldorf","bt.h":"Besuchen Sie uns auf der boot Düsseldorf 2027","bt.p":"T. Nautica ist auf der boot Düsseldorf vertreten. Sie finden uns in Halle 6 am Stand von Beneteau Motor Yachts. Sagen Sie uns, wann Sie kommen – wir nehmen uns gern Zeit für Sie.","bt.k1":"Halle","bt.k2":"Stand","bt.go":"Besuch anmelden","bt.x":"Weiter zur Website",
 "ck.t":"Cookies",
 "ck.p":"Wir verwenden notwendigen Browserspeicher für den Betrieb der Website und das Merken Ihrer Sprache. Mit Ihrer Einwilligung setzen wir außerdem Cookies von Google Analytics und Google Ads ein, um Besuche und den Erfolg unserer Werbung zu messen. Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ am Seitenende ändern.",
 "ck.ok":"Akzeptieren",
@@ -985,6 +987,16 @@ watch(document,".split article,.offer .head,.portals,.sales .top>div:first-child
    The Google tag (written into every page by build.py) stores nothing until "Accept": the choice is kept under tn-consent,
    read by the tag's own script on the next page, and passed on here straight away (Google consent mode). */
 const track=(name,p)=>{try{if(window.gtag)gtag("event",name,p||{})}catch(e){}};
+/* boot Düsseldorf 2027 notice: opens over the first page of a visit, once per browser session, until the show ends on 31 January 2027.
+   The cookie notice waits until it is closed. ?boot=1 in the address opens it again (for checking). */
+(()=>{const b=$("#boot");if(!b||BUILD||Date.now()>=new Date(2027,1,1).getTime())return;
+  const force=/[?&]boot=1/.test(location.search);try{if(!force&&sessionStorage.getItem("tn-boot"))return}catch(e){}
+  const root=document.documentElement, card=$(".bx",b);
+  const key=e=>{if(e.key==="Escape")close();else if(e.key==="Tab"){const f=$$("a[href],button",b), i=f.indexOf(document.activeElement);
+    if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}};
+  function close(){b.hidden=true;root.classList.remove("boot-open");removeEventListener("keydown",key);try{sessionStorage.setItem("tn-boot","1")}catch(e){}}
+  b.addEventListener("click",e=>{if(e.target===b||e.target.closest("[data-x],#boot-go"))close()});
+  b.hidden=false;root.classList.add("boot-open");addEventListener("keydown",key);card.focus({preventScroll:true})})();
 (()=>{const c=$("#cookie"), KEY="tn-consent";let v=null;try{v=localStorage.getItem(KEY);localStorage.removeItem("tn-cookie-ok")}catch(e){}
   c.hidden=BUILD||v==="granted"||v==="denied";
   const wipe=()=>{const h=location.hostname, doms=["",";domain="+h,";domain=."+h.replace(/^www\./,"")];
